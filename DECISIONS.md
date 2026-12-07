@@ -34,3 +34,13 @@ One line per decision: what + why.
 - The server serialises routed queries with one asyncio lock (single GPU), so per-query costs shown in the UI are not inflated by other requests.
 - The "vs fixed G_medium_think" figure on the cost card is a cost-model estimate (this prompt size × G's mean train output length) and is labelled as such. Compare mode runs the fixed pipeline for real for a measured side-by-side.
 - Demo samples are generated offline: `web/samples/shapes.png` (PIL) and `question.wav` (pyttsx3 / Windows SAPI).
+
+## Phase 4 — final numbers
+- Cost calibration (`calibrate_cost.py`, 25 queries/config, sequential, 23:00–23:40) ran with the NeuroRoute server stopped and the GPU at 2 % utilisation, but **Brave, Spotify, Steam and Wallpaper Engine were still open** (user said continue). Fits: per output token nano 5.5 ms / 0.59 J, small 7.3 ms / 1.38 J, medium 10.0 ms / 2.36 J; latency MAPE 20 % / 6 % / 4 %.
+- Energy = NVML board power integrated over the call, **including idle draw**. Reported as-is, not idle-subtracted.
+- Estimator family = L2 logistic regression (val Brier 0.134 vs LightGBM 0.139).
+- Operating points chosen on validation by the spec's criteria: eco (0.65, 0.30, verifier on), balanced (0.70, 0.30, verifier on), max-acc (0.70, 0.90, verifier off).
+- **Honest findings kept in the report**: (a) at the balanced point the estimator-only ablation scores 86.3 % vs 84.8 % for full NeuroRoute on test (4 of 263 questions, within noise). Confidence escalation pays off in the higher-accuracy regime: the full test frontier reaches 90.5 % at 1.9 s vs estimator-only's best 87.5 %. (b) The spec's max-acc rule (highest val accuracy) picked a point worth +1 val question at 4.6× the cost (87.5 % at 5.1 s on test). The criterion was **not** changed after seeing test.
+- Second headline added: comparison against the strongest fixed config **chosen on validation** (F_medium_rag), because fixed G_medium_think is weak here (it hits its 2,048-token budget often).
+- Presets re-chosen against the final router's *real* behaviour: preset 1 = test-split arc_easy-1021 (→ A_nano); preset 3 = test-split gsm8k-289 under max-acc (live: E_medium → F_medium_rag → G_medium_think, correct); the audio sample is now a word problem that the router answers correctly (the earlier muffin question was answered wrongly by B_small). The plain "capital of France" fact routes to D_small_rag, not A_nano: short open questions resemble SQuAD to the estimator.
+- UI bug fixed: presets now set their own policy (default balanced) instead of inheriting max-acc from preset 3.

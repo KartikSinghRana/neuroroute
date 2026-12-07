@@ -397,7 +397,8 @@ async function loadPresets() {
       const p = ps[+b.dataset.i];
       $("qtext").value = p.text || "";
       media = { image: null, audio: null, sampleImage: p.sample_image || null, sampleAudio: p.sample_audio || null };
-      if (p.policy) { policy = p.policy; $("policy").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x.dataset.v === policy)); }
+      policy = p.policy || "balanced";
+      $("policy").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x.dataset.v === policy));
       $("mode").value = "adaptive"; $("cmpWrap").style.visibility = "hidden";
       showMedia(); submit();
     });
@@ -418,6 +419,7 @@ async function loadBenchmarks() {
   if (!m) { $("benchEmpty").classList.remove("hidden"); $("benchBody").classList.add("hidden"); return; }
   $("benchEmpty").classList.add("hidden"); $("benchBody").classList.remove("hidden");
   $("headline").innerHTML = (m.preliminary ? '<span class="pre">PRELIMINARY — quick subset</span>' : "") + esc(m.headline.replace(/^PRELIMINARY \(quick subset\): /, "")) +
+    (m.headline_best_fixed ? `<div style="font-size:14px;margin-top:6px">${esc(m.headline_best_fixed)}</div>` : "") +
     `<div class="hint">test n=${m.n.test} · thresholds chosen on validation (n=${m.n.val}) · cost model: ${esc(m.cost_model)}</div>`;
   // Pareto chart
   const pts = (o) => ({ x: o.latency_ms / 1000, y: 100 * o.accuracy });

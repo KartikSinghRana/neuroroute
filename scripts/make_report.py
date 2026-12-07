@@ -37,6 +37,8 @@ def build() -> str:
     if m.get("preliminary"):
         parts.append("> **PRELIMINARY** — computed on the quick subset; small test set.\n")
     parts.append(f"**{m['headline']}**\n")
+    if m.get("headline_best_fixed"):
+        parts.append(f"{m['headline_best_fixed']}\n")
     n = m["n"]
     parts.append(f"Test split: {n['test']} questions (validation {n['val']}; thresholds chosen on "
                  f"validation only). Cost model: {m['cost_model']}. Router overhead per query "

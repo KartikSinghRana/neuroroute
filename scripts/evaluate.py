@@ -218,9 +218,20 @@ def main() -> None:
                 f"(fixed {HEADLINE_REF}: {100 * ref['accuracy']:.1f}%) using {100 * z:.1f}% of its "
                 f"latency and " + (f"{100 * w:.1f}% of its energy." if w is not None
                                    else "N/A of its energy (energy not measured)."))
+    # second, stricter comparison: the best fixed config (chosen on validation, reported on test)
+    best_c = max(fixed_val, key=lambda c: (fixed_val[c]["accuracy"], -fixed_val[c]["latency_ms"]))
+    bref = fixed_test[best_c]
+    mx = op_test["max-acc"]
+    headline_best = (
+        f"Against the strongest fixed pipeline ({best_c}, chosen on validation: "
+        f"{100 * bref['accuracy']:.1f}% on test), NeuroRoute balanced reaches "
+        f"{100 * bal['accuracy']:.1f}% at {100 * bal['latency_ms'] / bref['latency_ms']:.0f}% of its "
+        f"latency, and max-acc reaches {100 * mx['accuracy']:.1f}% at "
+        f"{100 * mx['latency_ms'] / bref['latency_ms']:.0f}% of its latency.")
     if preliminary:
         headline = "PRELIMINARY (quick subset): " + headline
     print(headline)
+    print(headline_best)
 
     # estimator / calibrator quality on test
     est_q, cal_q = {}, {}
@@ -257,7 +268,7 @@ def main() -> None:
         "random_router": rnd,
         "operating_points": {k: {**ops[k], "test": op_test[k]} for k in ops},
         "ablations": abl_test, "estimator_test": est_q, "calibrators_test": cal_q,
-        "headline": headline,
+        "headline": headline, "headline_best_fixed": headline_best, "best_fixed_val": best_c,
         "headline_numbers": {"acc": bal["accuracy"], "ref_acc": ref["accuracy"],
                              "latency_frac": z, "energy_frac": w, "ref": HEADLINE_REF},
         "pareto_test": {m: pareto_front(p) for m, p in test_grids.items()},

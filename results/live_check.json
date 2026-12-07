@@ -1,0 +1,621 @@
+{
+  "n": 40,
+  "policy": "balanced",
+  "live": {
+    "accuracy": 0.875,
+    "latency_ms": 747.7899024999715
+  },
+  "sim": {
+    "accuracy": 0.85,
+    "latency_ms": 711.0209685499461
+  },
+  "agree_first_config": 1.0,
+  "agree_path": 1.0,
+  "note": "live = real engine on the GPU (sampling at temperature 0 / seed 7; think mode samples at T=0.6 so outputs can differ); sim = offline replay from the sweep cache",
+  "rows": [
+    {
+      "qid": "arc_challenge-725",
+      "source": "arc_challenge",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 888.1725000028382,
+      "live_energy_j": 38.21297750782614,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 492.03407271206265
+    },
+    {
+      "qid": "scienceqa-1981",
+      "source": "scienceqa",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 586.5508999922895,
+      "live_energy_j": 61.93101681892227,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 534.5652414781564
+    },
+    {
+      "qid": "gsm8k-382",
+      "source": "gsm8k",
+      "live_correct": true,
+      "live_path": [
+        "C_small_calc"
+      ],
+      "live_latency_ms": 823.0247000101372,
+      "live_energy_j": 125.021656514538,
+      "sim_correct": true,
+      "sim_path": [
+        "C_small_calc"
+      ],
+      "sim_latency_ms": 755.3575438074338
+    },
+    {
+      "qid": "gsm8k-1103",
+      "source": "gsm8k",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 682.8907000017352,
+      "live_energy_j": 112.14493799275928,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 750.0105664873286
+    },
+    {
+      "qid": "mmlu-1815",
+      "source": "mmlu",
+      "live_correct": false,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 946.3754999960656,
+      "live_energy_j": 160.99009436502038,
+      "sim_correct": false,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 859.3521183604435
+    },
+    {
+      "qid": "squad-4068",
+      "source": "squad",
+      "live_correct": true,
+      "live_path": [
+        "D_small_rag"
+      ],
+      "live_latency_ms": 850.719800000661,
+      "live_energy_j": 129.98349724495347,
+      "sim_correct": true,
+      "sim_path": [
+        "D_small_rag"
+      ],
+      "sim_latency_ms": 841.581471095984
+    },
+    {
+      "qid": "arc_challenge-623",
+      "source": "arc_challenge",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 648.211599997012,
+      "live_energy_j": 105.28361155673097,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 785.45320712574
+    },
+    {
+      "qid": "squad-6906",
+      "source": "squad",
+      "live_correct": false,
+      "live_path": [
+        "D_small_rag"
+      ],
+      "live_latency_ms": 772.0995000054245,
+      "live_energy_j": 127.53625441631203,
+      "sim_correct": false,
+      "sim_path": [
+        "D_small_rag"
+      ],
+      "sim_latency_ms": 836.3615927709859
+    },
+    {
+      "qid": "gsm8k-404",
+      "source": "gsm8k",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 742.6648999971803,
+      "live_energy_j": 126.91389221767065,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 784.1975279766233
+    },
+    {
+      "qid": "squad-7076",
+      "source": "squad",
+      "live_correct": false,
+      "live_path": [
+        "D_small_rag"
+      ],
+      "live_latency_ms": 754.1636000023573,
+      "live_energy_j": 127.75798334940546,
+      "sim_correct": false,
+      "sim_path": [
+        "D_small_rag"
+      ],
+      "sim_latency_ms": 837.0610261591637
+    },
+    {
+      "qid": "scienceqa-1079",
+      "source": "scienceqa",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 540.7893000010517,
+      "live_energy_j": 93.01064864583836,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 560.2675588547494
+    },
+    {
+      "qid": "gsm8k-557",
+      "source": "gsm8k",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 453.3402000015485,
+      "live_energy_j": 74.08545944299692,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 526.8070178042785
+    },
+    {
+      "qid": "arc_challenge-1111",
+      "source": "arc_challenge",
+      "live_correct": true,
+      "live_path": [
+        "B_small",
+        "D_small_rag"
+      ],
+      "live_latency_ms": 1009.6898000047076,
+      "live_energy_j": 161.0409679705698,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small",
+        "D_small_rag"
+      ],
+      "sim_latency_ms": 1087.8844485735603
+    },
+    {
+      "qid": "squad-1703",
+      "source": "squad",
+      "live_correct": true,
+      "live_path": [
+        "F_medium_rag"
+      ],
+      "live_latency_ms": 404.36469999258406,
+      "live_energy_j": 66.02655797339828,
+      "sim_correct": true,
+      "sim_path": [
+        "F_medium_rag"
+      ],
+      "sim_latency_ms": 458.760202670985
+    },
+    {
+      "qid": "scienceqa-475",
+      "source": "scienceqa",
+      "live_correct": true,
+      "live_path": [
+        "A_nano"
+      ],
+      "live_latency_ms": 721.6932000010274,
+      "live_energy_j": 117.73372849597385,
+      "sim_correct": true,
+      "sim_path": [
+        "A_nano"
+      ],
+      "sim_latency_ms": 626.7539696186485
+    },
+    {
+      "qid": "squad-7880",
+      "source": "squad",
+      "live_correct": true,
+      "live_path": [
+        "D_small_rag"
+      ],
+      "live_latency_ms": 526.2873000028776,
+      "live_energy_j": 64.56905383323705,
+      "sim_correct": true,
+      "sim_path": [
+        "D_small_rag"
+      ],
+      "sim_latency_ms": 588.765379961752
+    },
+    {
+      "qid": "gsm8k-223",
+      "source": "gsm8k",
+      "live_correct": true,
+      "live_path": [
+        "E_medium"
+      ],
+      "live_latency_ms": 798.6419000008027,
+      "live_energy_j": 124.34504279885667,
+      "sim_correct": true,
+      "sim_path": [
+        "E_medium"
+      ],
+      "sim_latency_ms": 818.7707632615234
+    },
+    {
+      "qid": "scienceqa-1914",
+      "source": "scienceqa",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 612.9469000006793,
+      "live_energy_j": 114.43458734474092,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 671.7019093097255
+    },
+    {
+      "qid": "gsm8k-371",
+      "source": "gsm8k",
+      "live_correct": true,
+      "live_path": [
+        "C_small_calc"
+      ],
+      "live_latency_ms": 732.022500007588,
+      "live_energy_j": 125.05535495002302,
+      "sim_correct": true,
+      "sim_path": [
+        "C_small_calc"
+      ],
+      "sim_latency_ms": 721.6728539777858
+    },
+    {
+      "qid": "arc_challenge-1046",
+      "source": "arc_challenge",
+      "live_correct": true,
+      "live_path": [
+        "A_nano"
+      ],
+      "live_latency_ms": 277.6884999984759,
+      "live_energy_j": 43.54508603375034,
+      "sim_correct": true,
+      "sim_path": [
+        "A_nano"
+      ],
+      "sim_latency_ms": 330.6404785841896
+    },
+    {
+      "qid": "mmlu-354",
+      "source": "mmlu",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 690.4380999912973,
+      "live_energy_j": 100.44390616669111,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 713.5633825296236
+    },
+    {
+      "qid": "arc_challenge-711",
+      "source": "arc_challenge",
+      "live_correct": true,
+      "live_path": [
+        "A_nano",
+        "B_small"
+      ],
+      "live_latency_ms": 1057.0995999951265,
+      "live_energy_j": 152.1835420428415,
+      "sim_correct": true,
+      "sim_path": [
+        "A_nano",
+        "B_small"
+      ],
+      "sim_latency_ms": 1165.8971474228501
+    },
+    {
+      "qid": "arc_easy-1320",
+      "source": "arc_easy",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 566.6956999994,
+      "live_energy_j": 82.16163003494235,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 599.4502498898651
+    },
+    {
+      "qid": "gsm8k-979",
+      "source": "gsm8k",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 889.1717000005883,
+      "live_energy_j": 138.16785646488302,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 1181.2090772281244
+    },
+    {
+      "qid": "gsm8k-802",
+      "source": "gsm8k",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 1016.4208999995026,
+      "live_energy_j": 168.57142015843263,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 954.6840378647425
+    },
+    {
+      "qid": "scienceqa-1520",
+      "source": "scienceqa",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 814.9091000013868,
+      "live_energy_j": 137.53253836737494,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 532.3859801616848
+    },
+    {
+      "qid": "squad-1216",
+      "source": "squad",
+      "live_correct": false,
+      "live_path": [
+        "D_small_rag"
+      ],
+      "live_latency_ms": 2908.107300005213,
+      "live_energy_j": 43.38736028753362,
+      "sim_correct": false,
+      "sim_path": [
+        "D_small_rag"
+      ],
+      "sim_latency_ms": 684.6590468096622
+    },
+    {
+      "qid": "arc_challenge-85",
+      "source": "arc_challenge",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 533.9418000003207,
+      "live_energy_j": 66.96900154823267,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 577.9335296769948
+    },
+    {
+      "qid": "scienceqa-4104",
+      "source": "scienceqa",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 481.9848999977694,
+      "live_energy_j": 74.32494171896576,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 534.3978175916076
+    },
+    {
+      "qid": "gsm8k-1025",
+      "source": "gsm8k",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 616.3054999924498,
+      "live_energy_j": 97.15195083200128,
+      "sim_correct": false,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 923.8185670557798
+    },
+    {
+      "qid": "gsm8k-594",
+      "source": "gsm8k",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 634.4692999991821,
+      "live_energy_j": 103.85019571008795,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 718.1405523590724
+    },
+    {
+      "qid": "scienceqa-17",
+      "source": "scienceqa",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 495.6520999985514,
+      "live_energy_j": 81.30600936842136,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 540.759925280466
+    },
+    {
+      "qid": "scienceqa-3949",
+      "source": "scienceqa",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 455.8101000075112,
+      "live_energy_j": 74.0623303803114,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 434.71012624570096
+    },
+    {
+      "qid": "arc_easy-187",
+      "source": "arc_easy",
+      "live_correct": true,
+      "live_path": [
+        "A_nano"
+      ],
+      "live_latency_ms": 308.66599999717437,
+      "live_energy_j": 48.15933176735012,
+      "sim_correct": true,
+      "sim_path": [
+        "A_nano"
+      ],
+      "sim_latency_ms": 370.27496632452164
+    },
+    {
+      "qid": "arc_challenge-451",
+      "source": "arc_challenge",
+      "live_correct": true,
+      "live_path": [
+        "A_nano"
+      ],
+      "live_latency_ms": 226.30749999370892,
+      "live_energy_j": 31.622216176990335,
+      "sim_correct": true,
+      "sim_path": [
+        "A_nano"
+      ],
+      "sim_latency_ms": 313.8370955971667
+    },
+    {
+      "qid": "mmlu-8978",
+      "source": "mmlu",
+      "live_correct": false,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 643.6855000065407,
+      "live_energy_j": 85.9353148696114,
+      "sim_correct": false,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 662.9391423165541
+    },
+    {
+      "qid": "mmlu-1174",
+      "source": "mmlu",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 1656.7028999998001,
+      "live_energy_j": 259.1452118030532,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 1577.383507046881
+    },
+    {
+      "qid": "scienceqa-2148",
+      "source": "scienceqa",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 557.7302000019699,
+      "live_energy_j": 95.05155041833112,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 527.8925222755105
+    },
+    {
+      "qid": "scienceqa-2309",
+      "source": "scienceqa",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 1082.7864000020782,
+      "live_energy_j": 179.98711361103406,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 1060.5366751709764
+    },
+    {
+      "qid": "scienceqa-1280",
+      "source": "scienceqa",
+      "live_correct": true,
+      "live_path": [
+        "B_small"
+      ],
+      "live_latency_ms": 502.37349999224534,
+      "live_energy_j": 83.38681611135792,
+      "sim_correct": true,
+      "sim_path": [
+        "B_small"
+      ],
+      "sim_latency_ms": 498.3664425589389
+    }
+  ]
+}

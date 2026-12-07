@@ -1,41 +1,93 @@
 {
-  "source": "provisional (Ollama durations from concurrent sweep)",
-  "energy_available": false,
+  "source": "calibrated (sequential single-stream pass, GPU otherwise idle)",
+  "energy_available": true,
+  "energy_note": "NVML board power integrated at 10 Hz during each call (includes idle board power)",
   "models": {
     "nano": {
       "latency": [
-        0.0,
-        0.64421768707483,
-        7.714285714285714
+        114.64097460657356,
+        0.12797823118352847,
+        5.5158088415519675
       ],
-      "energy": null,
-      "n": 205
-    },
-    "medium": {
-      "latency": [
-        0.0,
-        0.841277150590876,
-        15.745499348321928
+      "n": 25,
+      "energy": [
+        6.739001208620586,
+        0.015236877316694097,
+        0.5898870724825203
       ],
-      "energy": null,
-      "n": 610
+      "latency_mape": 0.1987649870827629
     },
     "small": {
       "latency": [
-        0.0,
-        0.7015332099051146,
-        12.204200763775233
+        160.29282151872346,
+        0.08371194327445242,
+        7.339663957505659
       ],
-      "energy": null,
-      "n": 618
+      "n": 75,
+      "energy": [
+        11.064179879187341,
+        0.029852979880604646,
+        1.3775043919758743
+      ],
+      "latency_mape": 0.0637693877655924
+    },
+    "medium": {
+      "latency": [
+        99.57960848330725,
+        0.19359295276134425,
+        9.970653415927412
+      ],
+      "n": 75,
+      "energy": [
+        0.0,
+        0.05663229195434019,
+        2.3558644908289263
+      ],
+      "latency_mape": 0.03986118286755238
     }
   },
   "overhead_ms": {
-    "embed": 15.0,
-    "retrieve": 0.5448000010801479,
-    "calculator": 0.1,
-    "estimator": 2.0,
-    "verify": 150.0
+    "embed": 18.65850000467617,
+    "retrieve": 0.2206999997724779,
+    "calculator": 0.016400001186411828,
+    "estimator": 7.525385000189999,
+    "verify": 112.4296999987564,
+    "asr": 2319.1917999938596
   },
-  "overhead_j": {}
+  "overhead_j": {
+    "embed": 0.9731987765574558,
+    "verify": 12.909194418112268
+  },
+  "verify_tokens": 70.75,
+  "per_config": {
+    "A_nano": {
+      "n": 25,
+      "median_wall_ms": 375.50539999938337
+    },
+    "B_small": {
+      "n": 25,
+      "median_wall_ms": 611.2886999981129
+    },
+    "C_small_calc": {
+      "n": 25,
+      "median_wall_ms": 756.6561999919941
+    },
+    "D_small_rag": {
+      "n": 25,
+      "median_wall_ms": 738.5633000012604
+    },
+    "E_medium": {
+      "n": 25,
+      "median_wall_ms": 721.319999996922
+    },
+    "F_medium_rag": {
+      "n": 25,
+      "median_wall_ms": 849.274800006242
+    },
+    "G_medium_think": {
+      "n": 25,
+      "median_wall_ms": 20234.39469999721
+    }
+  },
+  "n_per_config": 25
 }

@@ -1,130 +1,83 @@
 {
   "policy": "balanced",
-  "n": 51,
-  "escalation_rate": 0.27450980392156865,
-  "acc_escalated": 0.6428571428571429,
-  "acc_not_escalated": 0.7837837837837838,
+  "n": 263,
+  "escalation_rate": 0.026615969581749048,
+  "acc_escalated": 0.7142857142857143,
+  "acc_not_escalated": 0.8515625,
   "first_config_counts": {
-    "A_nano": 29,
-    "B_small": 17,
-    "F_medium_rag": 1,
-    "E_medium": 1,
-    "G_medium_think": 1,
-    "D_small_rag": 1,
-    "C_small_calc": 1
+    "B_small": 151,
+    "A_nano": 43,
+    "D_small_rag": 37,
+    "E_medium": 13,
+    "C_small_calc": 9,
+    "F_medium_rag": 10
   },
   "answered_by_counts": {
-    "B_small": 25,
-    "A_nano": 19,
-    "F_medium_rag": 2,
-    "G_medium_think": 1,
-    "D_small_rag": 3,
-    "E_medium": 1
+    "B_small": 153,
+    "A_nano": 39,
+    "D_small_rag": 39,
+    "E_medium": 13,
+    "C_small_calc": 9,
+    "F_medium_rag": 10
   },
   "path_counts": {
-    "A_nano": 18,
-    "B_small": 16,
-    "A_nano > B_small": 9,
-    "F_medium_rag": 1,
-    "E_medium > D_small_rag > F_medium_rag": 1,
-    "G_medium_think": 1,
-    "D_small_rag": 1,
-    "C_small_calc > E_medium": 1,
-    "B_small > E_medium > D_small_rag": 1,
-    "A_nano > B_small > D_small_rag": 1,
-    "A_nano > B_small > E_medium": 1
+    "B_small": 148,
+    "A_nano": 39,
+    "D_small_rag": 37,
+    "E_medium": 13,
+    "F_medium_rag": 10,
+    "C_small_calc": 9,
+    "A_nano > B_small": 4,
+    "B_small > D_small_rag": 2,
+    "B_small > G_medium_think": 1
   },
   "examples": [
     {
-      "qid": "arc_challenge-846",
+      "qid": "arc_challenge-310",
       "source": "arc_challenge",
       "path": [
-        "A_nano",
-        "B_small"
+        "B_small",
+        "D_small_rag"
       ],
-      "answered_by": "B_small",
-      "correct": true,
-      "question": "Question: What keeps the Earth in orbit around the Sun?\nOptions:\nA. inertia of the moon\nB. location of earth's orbit\nC. speed of Earth's rotation\nD. Sun's gravitational pull"
-    },
-    {
-      "qid": "arc_challenge-85",
-      "source": "arc_challenge",
-      "path": [
-        "A_nano",
-        "B_small"
-      ],
-      "answered_by": "B_small",
-      "correct": true,
-      "question": "Question: The period of rotation for each planet in our solar system is different. The period of rotation for Earth is\nOptions:\nA. 24 hours\nB. 28 days\nC. 13 weeks\nD. 1 year"
-    },
-    {
-      "qid": "arc_challenge-428",
-      "source": "arc_challenge",
-      "path": [
-        "A_nano",
-        "B_small"
-      ],
-      "answered_by": "B_small",
-      "correct": true,
-      "question": "Question: A pharmaceutical company developed a drug to help relieve headaches. Recently, the pharmaceutical company discovered that the drug may cause nausea in a small number of people who might take the drug. Which is the most ethical course of action that the drug company could take?\nOptions:\nA. "
-    },
-    {
-      "qid": "mmlu-6956",
-      "source": "mmlu",
-      "path": [
-        "A_nano",
-        "B_small"
-      ],
-      "answered_by": "B_small",
+      "answered_by": "D_small_rag",
       "correct": false,
-      "question": "Question: Who of the following is the industrial philanthropist?\nOptions:\nA. Frederick Taylor\nB. Seebohm Rowntree\nC. Henry Ford\nD. Max Weber"
+      "question": "Question: Some researchers believe that beta-carotene, which is found in carrots, may help humans live longer lives. A few scientists designed an experiment in which one-hundred people would be asked to take a double dose of beta-carotene daily for two years and another hundred people were given a p"
     },
     {
-      "qid": "mmlu-13966",
-      "source": "mmlu",
+      "qid": "arc_challenge-142",
+      "source": "arc_challenge",
       "path": [
         "A_nano",
         "B_small"
       ],
       "answered_by": "B_small",
       "correct": true,
-      "question": "Question: Why is Mahavira a significant person in the Jaina traditions?\nOptions:\nA. He is the last of the ascetic prophets.\nB. He is the first of the ascetic prophets\nC. He is the most learned of the ascetic prophets\nD. He is the most holy of the ascetic prophets"
+      "question": "Question: Which change in Earth's surface is most directly related to the water cycle?\nOptions:\nA. deposition of sediments\nB. uplifting of a mountain\nC. formation of ocean trenches\nD. movement of tectonic plates"
     },
     {
-      "qid": "mmlu-13539",
-      "source": "mmlu",
+      "qid": "arc_challenge-711",
+      "source": "arc_challenge",
       "path": [
         "A_nano",
         "B_small"
       ],
       "answered_by": "B_small",
       "correct": true,
-      "question": "Question: The 'class polarization' that Marx predicted referred to:\nOptions:\nA. the division of each social class into the more or less privileged\nB. a growing gap between rich and poor, resulting in class consciousness\nC. the growth of intermediate strata in the middle classes\nD. the tendency for t"
+      "question": "Question: Which pair of organisms benefits each other the most?\nOptions:\nA. birds building a nest in a bush\nB. worms eating the roots of a plant\nC. squirrels burying seeds from a tree\nD. deer scraping their antlers on a tree"
     },
     {
-      "qid": "mmlu-679",
-      "source": "mmlu",
+      "qid": "arc_challenge-1111",
+      "source": "arc_challenge",
       "path": [
-        "A_nano",
-        "B_small"
+        "B_small",
+        "D_small_rag"
       ],
-      "answered_by": "B_small",
+      "answered_by": "D_small_rag",
       "correct": true,
-      "question": "Question: Which products of ADP degradation increase in concentration in the blood during multiple sprint sports?\nOptions:\nA. Ammonia, hypoxanthine and uric acid.\nB. Ammonia, urea and uric acid.\nC. Ammonia, urea and creatinine.\nD. Ammonia, urea and creatine."
+      "question": "Question: A group of students tested the effects of different amounts of water on ivy plant growth. Afterwards, they could not remember how much each plant grew per day. What should they have done to practice good science?\nOptions:\nA. Discuss their observations with other groups in their class.\nB. C"
     },
     {
-      "qid": "mmlu-1412",
-      "source": "mmlu",
-      "path": [
-        "A_nano",
-        "B_small"
-      ],
-      "answered_by": "B_small",
-      "correct": true,
-      "question": "Question: A uniform solid disk starts from rest and rolls down an inclined plane without slipping. After some time, what fraction of the disk’s total kinetic energy is rotational kinetic energy?\nOptions:\nA. 1/4\nB. 1/3\nC. 1/2\nD. 2/3"
-    },
-    {
-      "qid": "scienceqa-664",
+      "qid": "scienceqa-3870",
       "source": "scienceqa",
       "path": [
         "A_nano",
@@ -132,66 +85,29 @@
       ],
       "answered_by": "B_small",
       "correct": true,
-      "question": "Context: Use the graph to answer the question below.\nQuestion: Which statement is true about the average monthly precipitation in Nairobi?\nOptions:\nA. Nairobi gets about the same amount of precipitation each month.\nB. More precipitation falls in April than in August.\nC. February is the wettest month"
+      "question": "Context: Use the data to answer the question below.\nQuestion: Is the following statement about our solar system true or false?\nEarth is the largest planet that is made mainly of rock.\nOptions:\nA. true\nB. false"
     },
     {
-      "qid": "squad-2425",
-      "source": "squad",
-      "path": [
-        "E_medium",
-        "D_small_rag",
-        "F_medium_rag"
-      ],
-      "answered_by": "F_medium_rag",
-      "correct": false,
-      "question": "What caused Luther to write hymns?"
-    },
-    {
-      "qid": "squad-2999",
-      "source": "squad",
-      "path": [
-        "C_small_calc",
-        "E_medium"
-      ],
-      "answered_by": "E_medium",
-      "correct": false,
-      "question": "How many students were enrolled in public schools in Victoria?"
-    },
-    {
-      "qid": "squad-3962",
-      "source": "squad",
-      "path": [
-        "B_small",
-        "E_medium",
-        "D_small_rag"
-      ],
-      "answered_by": "D_small_rag",
-      "correct": false,
-      "question": "What crew did Eisele eventually get relocated to after having surgery and not making the first mission?"
-    },
-    {
-      "qid": "squad-4068",
-      "source": "squad",
+      "qid": "scienceqa-2952",
+      "source": "scienceqa",
       "path": [
         "A_nano",
-        "B_small",
-        "D_small_rag"
+        "B_small"
       ],
-      "answered_by": "D_small_rag",
+      "answered_by": "B_small",
       "correct": true,
-      "question": "What is European Union law?"
+      "question": "Context: Leaf insects live in the forests of Asia and Australia. The  is adapted to be camouflaged among green leaves.\nFigure: leaf insect.\nQuestion: Which animal is also adapted to be camouflaged among green leaves?\nOptions:\nA. fox snake\nB. emerald tree boa"
     },
     {
-      "qid": "squad-6861",
+      "qid": "squad-6422",
       "source": "squad",
       "path": [
-        "A_nano",
         "B_small",
-        "E_medium"
+        "G_medium_think"
       ],
-      "answered_by": "A_nano",
+      "answered_by": "B_small",
       "correct": false,
-      "question": "What should be avoided when talking to authorities?"
+      "question": "Who has criticized ordering from online pharmacies that don't require prescriptions?"
     }
   ]
 }

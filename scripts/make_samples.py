@@ -14,8 +14,8 @@ from PIL import Image, ImageDraw  # noqa: E402
 from neuroroute.config import ROOT  # noqa: E402
 
 OUT = ROOT / "web" / "samples"
-AUDIO_TEXT = ("A bakery sells muffins for 3 dollars and 25 cents each. Maria buys 7 muffins and pays "
-              "with a 50 dollar bill. How much change does she get, in dollars?")
+AUDIO_TEXT = ("A farmer has 18 crates with 24 apples in each crate. He sells 397 apples. "
+              "How many apples does he have left?")
 
 
 def make_image() -> None:

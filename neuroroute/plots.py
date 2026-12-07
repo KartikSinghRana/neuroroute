@@ -72,11 +72,13 @@ def pareto(metrics: dict, grids: dict, out: Path, key: str = "latency_ms") -> No
         if t.get(key) is None:
             continue
         groups.setdefault((round(t[key], 3), round(t["accuracy"], 5)), []).append(name)
-    for (x, acc), names in groups.items():
+    offsets = [((-10, 10), "right"), ((10, -16), "left"), ((-10, -18), "right")]
+    for i, ((x, acc), names) in enumerate(groups.items()):
         ax.scatter(x / div, 100 * acc, s=110, color=SERIES[0], edgecolor="white",
                    linewidth=2, zorder=5)
+        xy, ha = offsets[i % len(offsets)]
         ax.annotate(" = ".join(names), (x / div, 100 * acc), textcoords="offset points",
-                    xytext=(-8, 9), fontsize=9.5, color=INK, fontweight="bold", ha="right")
+                    xytext=xy, fontsize=9.5, color=INK, fontweight="bold", ha=ha)
     ax.set_xscale("log")
     ax.set_xlabel(label)
     ax.set_ylabel("Accuracy on test split (%)")
