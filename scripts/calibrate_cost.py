@@ -37,11 +37,15 @@ def provisional() -> dict:
     for r in rows:
         m = cfg["configs"][r["config_id"]]["model"]
         o = r["ollama_ms"]
-        by_m[m].append((r["tokens"]["prompt"], r["tokens"]["output"], o["prompt_eval"] + o["eval"]))
+        by_m[m].append((r["tokens"]["prompt"], r["tokens"]["output"], o["prompt_eval"], o["eval"]))
     models = {}
     for m, v in by_m.items():
         a = np.array(v, dtype=float)
-        models[m] = {"latency": fit_linear(a[:, 0], a[:, 1], a[:, 2]), "energy": None, "n": len(v)}
+        a = a[(a[:, 0] > 0) & (a[:, 1] > 0)]
+        # robust per-token rates (least squares is unstable under concurrent batching)
+        b = float(np.median(a[:, 2] / a[:, 0]))
+        c = float(np.median(a[:, 3] / a[:, 1]))
+        models[m] = {"latency": [0.0, b, c], "energy": None, "n": len(a)}
     retr = [r["nodes"]["retrieve"]["ms"] for r in rows if "retrieve" in r.get("nodes", {})]
     return {"source": "provisional (Ollama durations from concurrent sweep)",
             "energy_available": False, "models": models,

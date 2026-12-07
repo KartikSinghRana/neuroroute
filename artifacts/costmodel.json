@@ -1,0 +1,40 @@
+{
+  "source": "provisional (Ollama durations from concurrent sweep)",
+  "energy_available": false,
+  "models": {
+    "nano": {
+      "latency": [
+        0.0,
+        0.6052882205513784,
+        7.596305418719211
+      ],
+      "energy": null,
+      "n": 36
+    },
+    "medium": {
+      "latency": [
+        0.0,
+        0.8242424242424242,
+        15.4679012345679
+      ],
+      "energy": null,
+      "n": 101
+    },
+    "small": {
+      "latency": [
+        0.0,
+        0.6673078942762122,
+        11.88361581920904
+      ],
+      "energy": null,
+      "n": 108
+    }
+  },
+  "overhead_ms": {
+    "embed": 15.0,
+    "retrieve": 0.4999000011594035,
+    "calculator": 0.1,
+    "estimator": 2.0
+  },
+  "overhead_j": {}
+}

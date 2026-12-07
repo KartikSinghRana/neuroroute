@@ -1,0 +1,8 @@
+[
+  {"label": "Trivial fact", "expect": "cheapest path", "text": "What is the capital of France?"},
+  {"label": "Arithmetic word problem", "expect": "calculator tool", "text": "A school orders 18 boxes of markers. Each box holds 24 markers and costs $13.50. After handing out 397 markers, how many markers are left?"},
+  {"label": "Hard multi-step reasoning", "expect": "real escalation", "text": "A train leaves at 9:40 and travels 245 km at 70 km/h, stops for 25 minutes, then travels 156 km at 78 km/h. At what time does it arrive? Give the time as HH:MM."},
+  {"label": "Ask the bundled handbook", "expect": "retrieval (RAG)", "text": "In the Kestrel Robotics field service handbook, what does error code E-417 on the Kestrel K7 mean?"},
+  {"label": "Image question", "expect": "vision", "text": "How many red circles are in this image?", "sample_image": "shapes.png"},
+  {"label": "Spoken question", "expect": "audio → ASR", "text": "", "sample_audio": "question.wav"}
+]

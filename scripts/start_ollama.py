@@ -40,6 +40,16 @@ def version(host: str, timeout: float = 2.0) -> str | None:
         return None
 
 
+def missing_models(host: str, cfg: dict) -> list[str]:
+    want = [m["tag"] for m in cfg["ladder"].values()] + [cfg["embedder"]]
+    try:
+        have = {m["name"] for m in httpx.get(f"{host}/api/tags", timeout=5).json().get("models", [])}
+    except Exception:
+        return want
+    have |= {h.removesuffix(":latest") for h in have}
+    return [w for w in want if w not in have]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="only check that the server answers")
@@ -48,8 +58,10 @@ def main() -> None:
     host = cfg["ollama_host"]
     if a.check:
         v = version(host)
-        print(f"ollama {'up, version ' + v if v else 'DOWN'}")
-        sys.exit(0 if v else 1)
+        missing = missing_models(host, cfg) if v else []
+        print(f"ollama {'up, version ' + v if v else 'DOWN'}"
+              + (f" but missing models {missing} (wrong OLLAMA_MODELS?)" if missing else ""))
+        sys.exit(0 if v and not missing else 1)
 
     for image in ("ollama app.exe", "ollama.exe"):
         subprocess.run(["taskkill", "/IM", image, "/F"], capture_output=True)

@@ -1,0 +1,13 @@
+policy,accuracy_pct,latency_ms,energy_j,gflops
+A_nano,57.1,519.8,,302.2
+B_small,71.4,859.8,,1566.9
+C_small_calc,0.0,1650.1,,2242.3
+D_small_rag,71.4,1396.0,,7560.0
+E_medium,85.7,1071.3,,3476.6
+F_medium_rag,85.7,1751.3,,16984.3
+G_medium_think,57.1,21621.9,,27033.4
+random (cost-matched to balanced),63.6,1057.9,,4036.5
+oracle (cheapest correct),100.0,613.9,,1463.5
+NeuroRoute eco,100.0,1057.9,,1815.3
+NeuroRoute balanced,100.0,1057.9,,1815.3
+NeuroRoute max-acc,100.0,1057.9,,1815.3

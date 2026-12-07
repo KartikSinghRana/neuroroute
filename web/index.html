@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroRoute</title>
+  <script src="https://cdn.tailwindcss.com/3.4.5"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="flex items-center gap-3">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12h4l3-7 3 14 3-7h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <div class="title">NeuroRoute</div>
+      <div class="subtitle">Self-optimizing inference: a learned computation path for every input — on one local GPU</div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="playground" role="tab">Playground</button>
+    <button class="tab" data-tab="benchmarks" role="tab">Benchmarks</button>
+    <button class="tab" data-tab="system" role="tab">System</button>
+  </nav>
+  <div class="gpu-pill" id="gpuPill" title="Live GPU telemetry">GPU —</div>
+</header>
+
+<main>
+<!-- ================= PLAYGROUND ================= -->
+<section id="tab-playground" class="tabpanel">
+  <div class="stepper" id="stepper"></div>
+
+  <div class="grid-play">
+    <!-- input -->
+    <div class="card">
+      <div class="card-h">Input</div>
+      <div class="presets" id="presets"></div>
+      <textarea id="qtext" rows="6" placeholder="Ask anything — a fact, a word problem, a multiple-choice question (A. … B. …), a question about the bundled handbook…"></textarea>
+      <div class="media-row">
+        <label class="filebtn">Image<input type="file" id="qimage" accept="image/*" hidden></label>
+        <label class="filebtn">Audio<input type="file" id="qaudio" accept="audio/*" hidden></label>
+        <button class="filebtn" id="micBtn" type="button">Record</button>
+        <button class="linkbtn" id="clearMedia" type="button">clear media</button>
+      </div>
+      <div id="mediaPreview" class="media-preview"></div>
+      <div class="ctl-row">
+        <label>Mode
+          <select id="mode">
+            <option value="adaptive">Adaptive (NeuroRoute)</option>
+            <option value="compare">Compare: adaptive vs fixed</option>
+          </select>
+        </label>
+        <label id="cmpWrap">vs fixed
+          <select id="compareTo"></select>
+        </label>
+      </div>
+      <div class="ctl-row">
+        <span class="lbl">Policy</span>
+        <div class="seg" id="policy">
+          <button data-v="eco">eco</button><button data-v="balanced" class="on">balanced</button><button data-v="max-acc">max-acc</button>
+        </div>
+      </div>
+      <button id="runBtn" class="run">Route &amp; run</button>
+      <div id="status" class="status" role="status"></div>
+    </div>
+
+    <!-- graph + answer -->
+    <div class="col-mid">
+      <div class="card">
+        <div class="card-h">Model/Tool Graph <span class="hint" id="graphHint">planner output, escalations appended live</span></div>
+        <div id="cy"></div>
+      </div>
+      <div class="card">
+        <div class="card-h">Answer <span id="answeredBy" class="badge hidden"></span></div>
+        <div id="answer" class="answer muted">Run a query to see the streamed answer.</div>
+        <details id="thinkWrap" class="think hidden"><summary>reasoning tokens (<span id="thinkCount">0</span> chars)</summary><pre id="thinking"></pre></details>
+        <div id="compareBox" class="compare hidden"></div>
+      </div>
+    </div>
+
+    <!-- estimator / confidence / cost -->
+    <div class="col-right">
+      <div class="card">
+        <div class="card-h">Complexity Estimator</div>
+        <div class="cx-row"><span>complexity score</span><b id="cxScore">—</b></div>
+        <div class="meter"><div id="cxBar" class="meter-fill"></div></div>
+        <div class="chartbox"><canvas id="pChart"></canvas></div>
+        <div class="hint">p[c] = predicted P(correct) per config · line = τ_route</div>
+      </div>
+      <div class="card">
+        <div class="card-h">Confidence Check</div>
+        <div id="confRows" class="muted small">No executions yet.</div>
+      </div>
+      <div class="card">
+        <div class="card-h">Cost</div>
+        <div class="kpis" id="kpis">
+          <div><span>latency</span><b id="kLat">—</b></div>
+          <div><span>output tokens</span><b id="kTok">—</b></div>
+          <div><span>GPU energy</span><b id="kEn">—</b></div>
+          <div><span>GFLOPs</span><b id="kFl">—</b></div>
+        </div>
+        <div id="savings" class="savings"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENCHMARKS ================= -->
+<section id="tab-benchmarks" class="tabpanel hidden">
+  <div id="benchEmpty" class="card hidden">No results yet — run <code>scripts/evaluate.py</code>.</div>
+  <div id="benchBody">
+    <div class="headline card" id="headline"></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-h">Accuracy vs latency (test split) <span class="hint">hover points · log x-axis</span></div>
+        <div class="chartbox tall"><canvas id="paretoChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-h">Operating points <span class="hint">selected on validation, reported on test</span></div>
+        <div id="opsTable"></div>
+        <div class="card-h mt">Ablations</div>
+        <div id="ablTable"></div>
+      </div>
+    </div>
+    <div class="card"><div class="card-h">Baselines</div><div id="baseTable"></div></div>
+    <div class="card"><div class="card-h">Per source (test)</div><div id="srcTable"></div></div>
+    <div class="grid-2">
+      <div class="card"><div class="card-h">Routing mix (balanced)</div><img id="mixImg" alt="Routing mix per source" class="plot"></div>
+      <div class="card"><div class="card-h">Reliability</div><img id="relImg" alt="Reliability diagram" class="plot"></div>
+    </div>
+    <div class="card" id="liveBox"></div>
+  </div>
+</section>
+
+<!-- ================= SYSTEM ================= -->
+<section id="tab-system" class="tabpanel hidden">
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-h">GPU <span class="hint" id="gpuName"></span></div>
+      <div class="cx-row"><span>VRAM</span><b id="vramTxt">—</b></div>
+      <div class="meter big"><div id="vramBar" class="meter-fill"></div></div>
+      <div class="kpis three">
+        <div><span>utilisation</span><b id="utilTxt">—</b></div>
+        <div><span>power</span><b id="powTxt">—</b></div>
+        <div><span>temperature</span><b id="tempTxt">—</b></div>
+      </div>
+      <div class="chartbox"><canvas id="sparkChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-h">Loaded models (Ollama)</div>
+      <div id="modelsTable"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h">Config ladder = the router's action space <span class="hint">measured on the test split</span></div>
+    <div id="ladderTable"></div>
+  </div>
+</section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "policy": "balanced",
+  "n": 7,
+  "escalation_rate": 0.42857142857142855,
+  "acc_escalated": 1.0,
+  "acc_not_escalated": 1.0,
+  "first_config_counts": {
+    "A_nano": 4,
+    "B_small": 3
+  },
+  "answered_by_counts": {
+    "B_small": 4,
+    "A_nano": 2,
+    "E_medium": 1
+  },
+  "path_counts": {
+    "A_nano > B_small": 2,
+    "B_small": 2,
+    "A_nano": 2,
+    "B_small > E_medium": 1
+  },
+  "examples": [
+    {
+      "qid": "arc_challenge-846",
+      "source": "arc_challenge",
+      "path": [
+        "A_nano",
+        "B_small"
+      ],
+      "answered_by": "B_small",
+      "correct": true,
+      "question": "Question: What keeps the Earth in orbit around the Sun?\nOptions:\nA. inertia of the moon\nB. location of earth's orbit\nC. speed of Earth's rotation\nD. Sun's gravitational pull"
+    },
+    {
+      "qid": "arc_challenge-85",
+      "source": "arc_challenge",
+      "path": [
+        "A_nano",
+        "B_small"
+      ],
+      "answered_by": "B_small",
+      "correct": true,
+      "question": "Question: The period of rotation for each planet in our solar system is different. The period of rotation for Earth is\nOptions:\nA. 24 hours\nB. 28 days\nC. 13 weeks\nD. 1 year"
+    },
+    {
+      "qid": "arc_challenge-883",
+      "source": "arc_challenge",
+      "path": [
+        "B_small",
+        "E_medium"
+      ],
+      "answered_by": "E_medium",
+      "correct": true,
+      "question": "Question: Organisms interact in the flow of energy in an ecosystem. Carnivores and omnivores are classified as consumers. Which two organisms are also classified as consumers?\nOptions:\nA. bacteria and fungi\nB. fungi and scavengers\nC. parasites and herbivores\nD. decomposers and herbivores"
+    }
+  ]
+}

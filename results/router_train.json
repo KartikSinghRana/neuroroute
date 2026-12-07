@@ -1,0 +1,113 @@
+{
+  "n_train": 23,
+  "n_val": 4,
+  "estimator": {
+    "family_val_brier": {
+      "lr": 0.04159576254406716,
+      "lgbm": 0.06380876053598915
+    },
+    "chosen": "lr",
+    "per_config": {
+      "A_nano": {
+        "val_brier": 0.2907247581079849,
+        "val_auc": 0.5,
+        "C": 0.003,
+        "kind": "lr",
+        "train_pos_rate": 0.34782608695652173
+      },
+      "B_small": {
+        "val_brier": 1.248906601901598e-08,
+        "val_auc": null,
+        "C": 3.0,
+        "kind": "lr",
+        "train_pos_rate": 0.9565217391304348
+      },
+      "C_small_calc": {
+        "val_brier": 0.0004000000000000004,
+        "val_auc": null,
+        "C": null,
+        "kind": "const",
+        "train_pos_rate": 0.0
+      },
+      "D_small_rag": {
+        "val_brier": 4.747276953064423e-06,
+        "val_auc": null,
+        "C": 3.0,
+        "kind": "lr",
+        "train_pos_rate": 0.9565217391304348
+      },
+      "E_medium": {
+        "val_brier": 4.846849515059775e-07,
+        "val_auc": null,
+        "C": 3.0,
+        "kind": "lr",
+        "train_pos_rate": 0.9130434782608695
+      },
+      "F_medium_rag": {
+        "val_brier": 3.98048549981286e-05,
+        "val_auc": null,
+        "C": 3.0,
+        "kind": "lr",
+        "train_pos_rate": 0.8695652173913043
+      },
+      "G_medium_think": {
+        "val_brier": 5.303945165295192e-07,
+        "val_auc": null,
+        "C": 3.0,
+        "kind": "lr",
+        "train_pos_rate": 0.8695652173913043
+      }
+    }
+  },
+  "calibrators": {
+    "A_nano": {
+      "val_brier": 7.647155585504104e-05,
+      "val_auc": 1.0,
+      "val_ece": 0.00810289813262286,
+      "C": 3.0,
+      "kind": "lr"
+    },
+    "B_small": {
+      "val_brier": 1.9542076684368108e-05,
+      "val_auc": null,
+      "val_ece": 0.004001060203219331,
+      "C": 3.0,
+      "kind": "lr"
+    },
+    "C_small_calc": {
+      "val_brier": 0.0004000000000000004,
+      "val_auc": null,
+      "val_ece": 0.02,
+      "C": null,
+      "kind": "const"
+    },
+    "D_small_rag": {
+      "val_brier": 9.412199072967362e-05,
+      "val_auc": null,
+      "val_ece": 0.005959884573288443,
+      "C": 3.0,
+      "kind": "lr"
+    },
+    "E_medium": {
+      "val_brier": 0.0012581595922660758,
+      "val_auc": null,
+      "val_ece": 0.034417424944458874,
+      "C": 3.0,
+      "kind": "lr"
+    },
+    "F_medium_rag": {
+      "val_brier": 0.006487660879226567,
+      "val_auc": null,
+      "val_ece": 0.061282046086254705,
+      "C": 3.0,
+      "kind": "lr"
+    },
+    "G_medium_think": {
+      "val_brier": 7.4830508750428905e-06,
+      "val_auc": null,
+      "val_ece": 0.00255905534658063,
+      "C": 3.0,
+      "kind": "lr"
+    }
+  }
+}

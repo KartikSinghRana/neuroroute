@@ -33,7 +33,11 @@ async def main() -> None:
     a = ap.parse_args()
 
     qs = data.questions()
-    qids = data.quick_ids() if a.quick else list(qs)
+    if a.quick:
+        qids = data.quick_ids()
+    else:  # quick subset first, so preliminary results are available as early as possible
+        quick = data.quick_ids()
+        qids = quick + [q for q in qs if q not in set(quick)]
     if a.limit:
         qids = qids[:a.limit]
     configs = a.configs or config_ids()

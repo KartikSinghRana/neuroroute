@@ -16,3 +16,14 @@ One line per decision: what + why.
 - All 3 ladder models + `nomic-embed-text` resident at **100 % GPU** with `OLLAMA_NUM_PARALLEL=4`, `KV q8_0`, flash attention; VRAM ≈ 15.3 / 16.3 GB including ~2.8 GB used by desktop apps.
 - `num_ctx = 4096` for think too (spec said 8192): a different num_ctx per request forces Ollama to reload the 9b (~11 s `load_duration`) on every think/non-think switch. Largest prompt+output (RAG ≈ 1.1k + 512, think ≈ 0.7k + 2048) fits in 4096.
 - NVML power readable on native Windows → energy is measured (board power integrated at 10 Hz).
+
+## Phase 1 — core engine + sweep
+- `OLLAMA_NUM_PARALLEL` 4 → **2**: with 4 slots per model the three resident runners plus ~2.8 GB of desktop apps pushed VRAM to 15.3/16.3 GB and throughput collapsed (WDDM sysmem fallback suspected). With 2 slots all 4 models stay at 100 % GPU.
+- Sweep concurrency = **6** (2 slots × 3 ladder models) instead of `NUM_PARALLEL`: with concurrency = slots, long think calls occupy every slot while the nano/small models sit idle. Latency distortion doesn't matter because cost comes from the sequential calibration pass.
+- The full sweep was launched straight after the smoke test, with **quick-subset questions ordered first** (one process, one resumable cache), instead of a separate quick run followed by a full run. The quick rows finish just as early and the GPU never idles.
+- The user chose to run the full sweep **with desktop apps open** (Wallpaper Engine, Brave, Discord, Steam…). Sleep/hibernate on AC were already "never" (powercfg values 0), so nothing needs restoring after the hackathon.
+- Strict format grading: an LLM reply with no `ANSWER:` line counts as wrong (`format_ok=false`), even if it states the right option elsewhere. This is realistic and the confidence features see it.
+- Provisional cost model (Phase 2) = median per-token Ollama prompt/eval rates per model from the concurrent sweep; energy shown as N/A until the sequential calibration (Phase 4). Least squares on concurrent durations was unstable (collapsed to a constant).
+- Prompts depend only on the detected input format (MCQ vs open), never on the dataset; MCQ = a contiguous `A.`/`B.` option run in the text.
+- Retrieval and estimator share one `nomic-embed-text` query embedding (`search_query:` prefix) per question.
+- `num_ctx` is fixed at 4096 for every call (no per-call reloads).

@@ -1,0 +1,2 @@
+source,n,A_nano_acc,B_small_acc,C_small_calc_acc,D_small_rag_acc,E_medium_acc,F_medium_rag_acc,G_medium_think_acc,neuroroute_balanced_acc,neuroroute_balanced_latency_ms,G_medium_think_latency_ms
+arc_challenge,7,57.1,71.4,0.0,71.4,85.7,85.7,57.1,100.0,1040.9,21621.9
