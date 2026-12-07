@@ -3,7 +3,7 @@
 **NeuroRoute** is an adaptive inference system. For each input it decides which model to run,
 whether to use retrieval, vision, audio or a calculator, whether a second model should verify the
 answer, how much compute to spend, and when to stop. The router is not hand-written if-else. It is
-**learned from 7,350 real GPU runs** (every configuration on every benchmark question) on a single
+**learned from real GPU runs**: every configuration on every benchmark question (7,350 runs) on a single
 RTX 5080, and it reads **token logprobs** to know when an answer can be trusted.
 
 ![NeuroRoute playground](docs/img/playground_preset3.png)
@@ -76,7 +76,23 @@ and images attach to the LLM node (all three Qwen3.5 models are natively multimo
 
 ## 4. Brief → Evidence
 
-BRIEF_EVIDENCE_TABLE
+<!-- EVIDENCE:START -->
+| brief requirement | where | evidence (test split unless noted) |
+|---|---|---|
+| ≥ 3 computational components / models | `config/neuroroute.yaml`, `neuroroute/backends/ollama.py`, `neuroroute/nodes/` | Ladder `qwen3.5:0.8b`, `qwen3.5:4b`, `qwen3.5:9b`, plus `nomic-embed-text` and faster-whisper; all resident at 100% GPU: True (`results/env_probe.json`). 7 configs × 5 node types. |
+| Dynamic routing | `neuroroute/estimator/`, `neuroroute/planner.py` | At balanced, test queries were answered by 6 different configs (B_small 153, A_nano 39, D_small_rag 39, E_medium 13, F_medium_rag 10, C_small_calc 9; `results/escalations.json`, `results/routing_mix.png`). |
+| Confidence estimation | `neuroroute/confidence.py`, `artifacts/` | Per-config calibrated logprob confidence; test ECE 0.004–0.081, AUC 0.754–0.999 (`results/reliability.png`). |
+| Cost & latency tracking | `neuroroute/costmodel.py`, `neuroroute/telemetry.py`, `scripts/calibrate_cost.py` | Per-call latency, tokens, NVML GPU energy and GFLOPs; fitted per-model cost model (`results/costmodel.json`); live mean latency 748 ms vs cost-model estimate 711 ms (`results/live_check.json`). |
+| Automatic escalation | `neuroroute/policy.py`, `neuroroute/engine.py` | 2.7% of test queries escalated at balanced (paths: A_nano > B_small ×4, B_small > D_small_rag ×2, B_small > G_medium_think ×1); ≤ 2 escalations; drawn live as dashed red edges in the UI. |
+| Measurable improvement over a fixed pipeline | `scripts/evaluate.py`, `results/metrics.json`, `results/pareto.png` | 84.8% vs 63.5% for fixed G_medium_think, at 6.2% of its latency and 4.4% of its energy; same accuracy as the best fixed config (F_medium_rag) at 73% of its latency; cost-matched random router 64.0%. |
+| Retrieval decision | `neuroroute/nodes/retrieve.py`, `scripts/build_index.py` | 19% of test queries answered with retrieval; closed-book SQuAD 68.4% routed vs 18.4% for fixed B_small (`results/per_source.csv`). |
+| Vision decision | `neuroroute/query.py`, `neuroroute/planner.py`, `neuroroute/nodes/llm.py` | Image inputs are attached to the multimodal LLM node; ScienceQA-IMG 94.7% at balanced. Demo: preset 5 (`docs/img/playground_preset5.png`). |
+| Audio decision | `neuroroute/nodes/asr.py` | Audio adds an `asr` node (faster-whisper, CPU int8) whose transcript is routed like text. Demo: preset 6 (`docs/img/playground_preset6.png`). |
+| External tool decision | `neuroroute/nodes/calculator.py` (AST whitelist, no eval) | `C_small_calc` reaches 85.5% on GSM8K but 20.9% overall, so the router uses it selectively (9 test queries). |
+| Verification by another model | `neuroroute/nodes/verify.py`, `scripts/verify_sweep.py` | 9B P("yes") verifier runs only in the borderline band: 1.5% of queries at balanced; same accuracy as without it at 833 vs 863 ms (`results/ablations.csv`). |
+| How much compute to allocate | `neuroroute/planner.py`, `neuroroute/costmodel.py` | Configs range from 347 to 26,409 GFLOPs per query; balanced spends 3,387 on average (13% of G_medium_think). |
+| When to stop reasoning | `neuroroute/policy.py` (τ_accept), `config/neuroroute.yaml` (think budget) | 97.3% of test queries terminate after the first config (q ≥ τ_accept). 9B thinking ran on 1 of 263 queries, capped at 2,048 tokens. |
+<!-- EVIDENCE:END -->
 
 ## 5. Results
 
@@ -158,6 +174,13 @@ Escalation at the balanced point: 2.7% of test queries escalated; accuracy 71.4%
 
 40 test questions, policy `balanced`: live accuracy 87.5% vs simulated 85.0%; same first config on 100% and same final path on 100% of questions; measured live mean latency 748 ms vs cost-model estimate 711 ms.
 
+### Reading the results honestly
+
+- At the balanced point the estimator alone (86.3%, 778 ms) is +1.5 points vs the full system (84.8%, 833 ms), i.e. +4 of 263 test questions: within noise. Most of the saving at low cost comes from the Complexity Estimator picking the right config first.
+- The Confidence Check and escalation pay off at higher accuracy: the full test frontier reaches 90.5% at 1,856 ms, versus 87.5% for the estimator alone and 84.4% (at 13,365 ms) for the FrugalGPT-style cascade. These frontier points are shown for illustration and were not used to pick any operating point.
+- The `max-acc` rule (highest validation accuracy) chose an expensive point: 87.5% at 5,087 ms on test. It was not re-tuned after seeing test.
+- Fixed `G_medium_think` is weak here (63.5%) because the 2,048-token reasoning budget often runs out before an answer. That is why the comparison against the best fixed pipeline is reported as well.
+
 <!-- RESULTS:END -->
 
 ## 6. Why a local GPU matters
@@ -183,6 +206,8 @@ Escalation at the balanced point: 2.7% of test queries escalated; accuracy 71.4%
    committed, so the demo works from a fresh clone without re-running the sweep.
 
 Model store location: set `ollama_env.OLLAMA_MODELS` in `config/neuroroute.yaml` (this machine uses `D:/ollama_models`).
+
+The retrieval index in `data/index/` is committed so the demo works offline from a fresh clone. It contains SQuAD v1.1 validation passages (Rajpurkar et al., CC BY-SA 4.0) and chunks of `data/docs/`.
 
 <details><summary>Reproduce everything from scratch</summary>
 

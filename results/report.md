@@ -74,3 +74,10 @@ Escalation at the balanced point: 2.7% of test queries escalated; accuracy 71.4%
 ### Live check (real engine end-to-end vs offline simulator)
 
 40 test questions, policy `balanced`: live accuracy 87.5% vs simulated 85.0%; same first config on 100% and same final path on 100% of questions; measured live mean latency 748 ms vs cost-model estimate 711 ms.
+
+### Reading the results honestly
+
+- At the balanced point the estimator alone (86.3%, 778 ms) is +1.5 points vs the full system (84.8%, 833 ms), i.e. +4 of 263 test questions: within noise. Most of the saving at low cost comes from the Complexity Estimator picking the right config first.
+- The Confidence Check and escalation pay off at higher accuracy: the full test frontier reaches 90.5% at 1,856 ms, versus 87.5% for the estimator alone and 84.4% (at 13,365 ms) for the FrugalGPT-style cascade. These frontier points are shown for illustration and were not used to pick any operating point.
+- The `max-acc` rule (highest validation accuracy) chose an expensive point: 87.5% at 5,087 ms on test. It was not re-tuned after seeing test.
+- Fixed `G_medium_think` is weak here (63.5%) because the 2,048-token reasoning budget often runs out before an answer. That is why the comparison against the best fixed pipeline is reported as well.
