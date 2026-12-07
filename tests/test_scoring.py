@@ -11,6 +11,8 @@ def test_extract_answer_markdown_and_missing():
     assert extract_answer("**Answer:** B") == "B"
     assert extract_answer("**ANSWER: C**") == "C"
     assert extract_answer("no final line here") is None
+    assert extract_answer("reasoning\n\nANS: D") == "D"
+    assert extract_answer("the answer is clear") is None
 
 
 def test_extract_expr():

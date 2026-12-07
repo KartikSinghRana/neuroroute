@@ -23,7 +23,7 @@ from neuroroute import costmodel, data, plots  # noqa: E402
 from neuroroute.config import RESULTS, config_ids, load_config, save_config  # noqa: E402
 from neuroroute.estimator import model as M  # noqa: E402
 from neuroroute.estimator.runtime import Router  # noqa: E402
-from neuroroute.evalsim import build_table  # noqa: E402
+from neuroroute.evalsim import build_table, load_verify  # noqa: E402
 from neuroroute.policy import PolicyParams, simulate  # noqa: E402
 
 GRID = [round(0.30 + 0.05 * i, 2) for i in range(14)]  # 0.30 .. 0.95
@@ -45,12 +45,18 @@ def agg(results: list[dict], overhead: dict | None = None) -> dict:
     return out
 
 
+VCOST: dict = {}
+
+
 def run_policy(table: list[dict], pp: PolicyParams, route_cost: dict, overhead: dict):
     res = []
     for t in table:
         def outcome(c, t=t):
             return t["q"][c], t["correct"][c], t["cost"][c]
-        r = simulate(t["p"], route_cost, outcome, pp)
+
+        def verify(c, t=t):
+            return t["verify"][c], VCOST
+        r = simulate(t["p"], route_cost, outcome, pp, verify if pp.use_verifier else None)
         r["qid"], r["source"] = t["qid"], t["source"]
         res.append(r)
     return agg(res, overhead), res
@@ -116,20 +122,24 @@ def select(points: list[dict], criterion: str, acc_floor: float | None = None) -
     return best, criterion == "max-acc"
 
 
-def grid_points(table, route_cost, overhead, mode: str) -> list[dict]:
+def grid_points(table, route_cost, overhead, mode: str, verifier_options=(False,)) -> list[dict]:
+    """Policy grid. mode: full (verifier per `verifier_options`) | full_noverify | full_verify |
+    estimator_only | cascade."""
     pts = []
     if mode == "full":
-        combos = [(r, a) for r in GRID for a in GRID]
+        combos = [(r, a, v) for r in GRID for a in GRID for v in verifier_options]
+    elif mode == "full_noverify":
+        combos = [(r, a, False) for r in GRID for a in GRID]
+    elif mode == "full_verify":
+        combos = [(r, a, True) for r in GRID for a in GRID]
     elif mode == "estimator_only":
-        combos = [(r, 1.0) for r in GRID]
+        combos = [(r, 1.0, False) for r in GRID]
     else:  # cascade
-        combos = [(0.5, a) for a in GRID]
-    for tr, ta in combos:
-        pp = PolicyParams(tau_route=tr, tau_accept=ta,
-                          max_escalations=load_config()["policy"]["max_escalations"],
-                          use_estimator=mode != "cascade", use_confidence=mode != "estimator_only")
-        a, _ = run_policy(table, pp, route_cost, overhead)
-        pts.append({**a, "tau_route": tr, "tau_accept": ta, "mode": mode})
+        combos = [(0.5, a, False) for a in GRID]
+    for tr, ta, v in combos:
+        pt = {"tau_route": tr, "tau_accept": ta, "mode": mode, "use_verifier": v}
+        a, _ = run_policy(table, params_of(pt), route_cost, overhead)
+        pts.append({**a, **pt})
     return pts
 
 
@@ -137,7 +147,8 @@ def params_of(pt: dict) -> PolicyParams:
     m = pt["mode"]
     return PolicyParams(tau_route=pt["tau_route"], tau_accept=pt["tau_accept"],
                         max_escalations=load_config()["policy"]["max_escalations"],
-                        use_estimator=m != "cascade", use_confidence=m != "estimator_only")
+                        use_estimator=m != "cascade", use_confidence=m != "estimator_only",
+                        use_verifier=bool(pt.get("use_verifier", False)))
 
 
 def pct(x):
@@ -152,8 +163,11 @@ def main() -> None:
     cm = costmodel.load()
     overhead = costmodel.router_overhead(cm)
     route_cost = router.route_cost
-    val = build_table("val", rows, router, cm)
-    test = build_table("test", rows, router, cm)
+    vmap = load_verify()
+    VCOST.update(costmodel.verify_cost(cm))
+    vopts = (False, True) if vmap else (False,)
+    val = build_table("val", rows, router, cm, vmap)
+    test = build_table("test", rows, router, cm, vmap)
     n_split = {s: len(v) for s, v in data.splits().items()}
     preliminary = len(test) < 0.9 * n_split["test"]
     print(f"val={len(val)}/{n_split['val']} test={len(test)}/{n_split['test']} "
@@ -162,17 +176,18 @@ def main() -> None:
     # ---- validation: baselines and policy grids
     fixed_val = {c: fixed(val, c) for c in configs}
     best_fixed_val = max(v["accuracy"] for v in fixed_val.values())
-    grids = {m: grid_points(val, route_cost, overhead, m)
-             for m in ("full", "estimator_only", "cascade")}
+    abl_modes = ["estimator_only", "cascade", "full_noverify"] + (["full_verify"] if vmap else [])
+    grids = {m: grid_points(val, route_cost, overhead, m, vopts) for m in ["full"] + abl_modes}
     ops = {}
     crit = {"eco": fixed_val[EMEDIUM]["accuracy"], "balanced": best_fixed_val - 0.01,
             "max-acc": None}
     for name, floor in crit.items():
         pt, met = select(grids["full"], name, floor)
         ops[name] = {"tau_route": pt["tau_route"], "tau_accept": pt["tau_accept"],
+                     "use_verifier": pt["use_verifier"],
                      "criterion_met_on_val": met, "val": {k: pt[k] for k in ("accuracy", *KEYS)}}
     abl_pts = {}
-    for m in ("estimator_only", "cascade", "full"):
+    for m in abl_modes:
         pt, met = select(grids[m], "balanced", crit["balanced"])
         abl_pts[m] = (pt, met)
 
@@ -181,6 +196,7 @@ def main() -> None:
     op_test, op_res = {}, {}
     for name, op in ops.items():
         a, res = run_policy(test, params_of({**op, "mode": "full"}), route_cost, overhead)
+        a["verified_rate"] = float(np.mean([r["verified"] > 0 for r in res]))
         op_test[name], op_res[name] = a, res
     abl_test = {}
     for m, (pt, met) in abl_pts.items():
@@ -192,7 +208,8 @@ def main() -> None:
     bal = op_test["balanced"]
     rnd = random_router(test, bal["latency_ms"])
     orc = oracle(test)
-    test_grids = {m: grid_points(test, route_cost, overhead, m) for m in grids}
+    test_grids = {m: grid_points(test, route_cost, overhead, m, vopts)
+                  for m in ("full", "estimator_only", "cascade")}
 
     ref = fixed_test[HEADLINE_REF]
     z = bal["latency_ms"] / ref["latency_ms"]
@@ -272,7 +289,8 @@ def main() -> None:
                      fmt(v["energy_j"]), fmt(v["gflops"])])
     wcsv("baselines.csv", hdr, brow)
     names = {"estimator_only": "(1) estimator only", "cascade": "(2) cascade only (FrugalGPT-style)",
-             "full": "(3) full NeuroRoute"}
+             "full_noverify": "(3) full NeuroRoute (estimator + confidence escalation)",
+             "full_verify": "(4) full NeuroRoute + borderline verifier"}
     wcsv("ablations.csv", ["variant", "accuracy_pct", "latency_ms", "energy_j", "escalation_rate_pct",
                            "tau_route", "tau_accept", "criterion_met_on_val"],
          [[names[m], pct(v["accuracy"]), fmt(v["latency_ms"]), fmt(v["energy_j"]),
@@ -305,7 +323,9 @@ def main() -> None:
 
     # ---- save operating points (selected on validation) into the config
     cfg["policy"]["operating_points"] = {k: {"tau_route": v["tau_route"],
-                                             "tau_accept": v["tau_accept"]} for k, v in ops.items()}
+                                             "tau_accept": v["tau_accept"],
+                                             "use_verifier": v["use_verifier"]}
+                                         for k, v in ops.items()}
     save_config(cfg)
     for k, v in op_test.items():
         print(f"{k:9s} tau=({ops[k]['tau_route']}, {ops[k]['tau_accept']}) test acc "

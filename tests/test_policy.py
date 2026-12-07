@@ -39,6 +39,21 @@ def test_terminate_when_confident():
     assert out["energy_j"] is None
 
 
+def test_verifier_only_in_borderline_band():
+    p = dict.fromkeys(COST, 0.9)
+    pp = PolicyParams(tau_route=0.5, tau_accept=0.7, use_verifier=True)
+    unit = {"latency_ms": 10, "energy_j": 1, "gflops": 1}
+    # q=0.65 is borderline; verifier says yes => accept without escalating, cost includes verifier
+    out = simulate(p, COST, lambda c: (0.65, True, unit), pp, lambda c: (0.9, unit))
+    assert out["path"] == ["A_nano"] and out["verified"] == 1 and out["latency_ms"] == 20
+    # verifier says no => escalate
+    out = simulate(p, COST, lambda c: (0.65, False, unit), pp, lambda c: (0.1, unit))
+    assert len(out["path"]) > 1
+    # q=0.3 is far below the band => no verifier call
+    out = simulate(p, COST, lambda c: (0.3, False, unit), pp, lambda c: (0.9, unit))
+    assert out["verified"] == 0
+
+
 def test_final_answer_highest_q_ties_later():
     assert final_index([0.3, 0.7, 0.5]) == 1
     assert final_index([0.5, 0.5]) == 1

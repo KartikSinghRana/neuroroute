@@ -73,6 +73,7 @@ function initGraph() {
       { selector: "node.final", style: { "border-color": css("--good"), "border-width": 3 } },
       { selector: "edge", style: { width: 2, "line-color": AXIS, "target-arrow-color": AXIS,
           "target-arrow-shape": "triangle", "curve-style": "bezier" } },
+      { selector: "edge.verify", style: { "line-style": "dotted", "line-color": css("--s5"), "target-arrow-color": css("--s5") } },
       { selector: "edge.escalate", style: { "line-style": "dashed", "line-color": css("--s8"),
           "target-arrow-color": css("--s8"), label: "escalate", "font-size": 9, color: css("--s8"),
           "text-background-color": "#0b0b0b", "text-background-opacity": 1 } },
@@ -164,7 +165,8 @@ function renderConf() {
     return `<div class="conf-row"><div class="conf-top"><span><span class="swatch" style="background:${CFG_COLOR[c.config]}"></span>${esc(c.config)}</span>
       <span>q = <b>${c.q.toFixed(2)}</b> <span class="verdict ${ok ? "ok" : "up"}">${ok ? "accept" : "below τ_accept"}</span></span></div>
       <div class="gauge"><div class="fill" style="width:${(100 * c.q).toFixed(1)}%;background:${ok ? css("--good") : css("--s8")}"></div>
-      <div class="tau" style="left:${(100 * c.tau).toFixed(1)}%" title="τ_accept = ${c.tau.toFixed(2)}"></div></div></div>`;
+      <div class="tau" style="left:${(100 * c.tau).toFixed(1)}%" title="τ_accept = ${c.tau.toFixed(2)}"></div></div>
+      ${c.pYes != null ? `<div class="small" style="margin-top:4px">borderline → verifier (9b) P(yes) = <b>${c.pYes.toFixed(2)}</b> → ${c.pYes >= 0.5 ? "accepted" : "rejected, escalate"}</div>` : ""}</div>`;
   }).join("") + `<div class="hint">bar = calibrated P(correct) from answer-token logprobs · marker = τ_accept</div>`;
 }
 
@@ -217,6 +219,22 @@ function handleEvent(ev) {
       }
       break;
     case "Confidence Check":
+      if (d.verifier === "start") {
+        const src = cy.getElementById(d.from);
+        const pos = src.length ? src.position() : { x: 0, y: 0 };
+        cy.add({ group: "nodes", data: { id: d.node, label: "Verifier\nqwen3.5:9b · P(yes)", color: CFG_COLOR.E_medium }, position: { x: pos.x, y: pos.y + 70 } });
+        if (src.length) cy.add({ group: "edges", data: { id: `${d.from}->${d.node}`, source: d.from, target: d.node }, classes: "verify" });
+        markNode(d.node, "running"); cy.fit(undefined, 18);
+        stepState("Confidence Check", "active", "borderline → verifier");
+        return;
+      }
+      if (d.verifier === "done") {
+        markNode(d.node, "done");
+        const last = run.conf[run.conf.length - 1];
+        if (last) { last.pYes = d.p_yes; renderConf(); }
+        stepState("Confidence Check", "done", `verifier P(yes)=${d.p_yes.toFixed(2)}`);
+        return;
+      }
       run.conf.push({ config: d.config, q: d.q, tau: d.tau_accept });
       stepState("Confidence Check", "done", `q=${d.q.toFixed(2)} vs τ=${d.tau_accept.toFixed(2)}`);
       renderConf();

@@ -19,6 +19,9 @@ class PolicyParams:
     max_escalations: int = 2
     use_estimator: bool = True      # False => cascade-only ablation (FrugalGPT-style chain)
     use_confidence: bool = True     # False => estimator-only ablation (no escalation)
+    use_verifier: bool = False      # verify borderline answers with a second model
+    verify_band: float = 0.1
+    verify_accept: float = 0.5
 
 
 def first_config(p: dict[str, float], cost: dict[str, float], pp: PolicyParams) -> str:
@@ -49,6 +52,11 @@ def next_config(p: dict[str, float], cost: dict[str, float], tried: list[str],
     return STRONGEST if STRONGEST not in tried else None
 
 
+def borderline(q: float, pp: PolicyParams) -> bool:
+    """Run the verifier only when q is just below tau_accept."""
+    return pp.use_verifier and pp.use_confidence and pp.tau_accept - pp.verify_band <= q < pp.tau_accept
+
+
 def final_index(qs: list[float]) -> int:
     """Highest-q executed answer; ties go to the later one."""
     best = 0
@@ -60,24 +68,38 @@ def final_index(qs: list[float]) -> int:
 
 def simulate(p: dict[str, float], cost: dict[str, float],
              outcome: Callable[[str], tuple[float, bool, dict[str, float]]],
-             pp: PolicyParams) -> dict:
-    """Exact offline replay. `outcome(c)` -> (calibrated q, correct, cost dict of that execution)."""
+             pp: PolicyParams,
+             verify: Callable[[str], tuple[float, dict[str, float]]] | None = None) -> dict:
+    """Exact offline replay. `outcome(c)` -> (calibrated q, correct, cost dict of that execution);
+    `verify(c)` -> (P(yes) from the verifier, cost dict of the verifier call)."""
     tried: list[str] = []
     qs: list[float] = []
     corr: list[bool] = []
-    total = {"latency_ms": 0.0, "energy_j": 0.0, "gflops": 0.0}
+    total: dict[str, float | None] = {"latency_ms": 0.0, "energy_j": 0.0, "gflops": 0.0}
+    verified = 0
+
+    def add(cst: dict[str, float]) -> None:
+        for k in total:
+            v = cst.get(k)
+            total[k] = None if (v is None or total[k] is None) else total[k] + v
+
     c: str | None = first_config(p, cost, pp)
     while c is not None:
         q, ok, cst = outcome(c)
         tried.append(c)
         qs.append(q)
         corr.append(ok)
-        for k in total:
-            v = cst.get(k)
-            total[k] = None if (v is None or total[k] is None) else total[k] + v
+        add(cst)
         if accept(q, pp):
             break
+        if verify is not None and borderline(q, pp):
+            p_yes, vcost = verify(c)
+            verified += 1
+            add(vcost)
+            if p_yes >= pp.verify_accept:
+                qs[-1] = max(q, pp.tau_accept)  # verified answer is accepted as final
+                break
         c = next_config(p, cost, tried, pp)
     i = final_index(qs)
     return {"path": tried, "answered_by": tried[i], "correct": corr[i], "q": qs[i],
-            "escalations": len(tried) - 1, **total}
+            "escalations": len(tried) - 1, "verified": verified, **total}

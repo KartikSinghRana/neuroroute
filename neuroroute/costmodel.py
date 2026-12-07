@@ -73,6 +73,16 @@ def row_cost(row: dict[str, Any], cm: dict[str, Any] | None = None) -> dict[str,
     return config_cost(row["config_id"], int(t.get("prompt", 0)), int(t.get("output", 0)), cm)
 
 
+def verify_cost(cm: dict[str, Any] | None = None) -> dict[str, float | None]:
+    """Cost of one verifier call (medium model, ~prompt-sized input, 1-3 output tokens)."""
+    cm = cm or load()
+    lat = cm.get("overhead_ms", {}).get("verify", 0.0)
+    en = cm.get("overhead_j", {}).get("verify") if cm.get("energy_available") else None
+    tokens = cm.get("verify_tokens", 250)
+    gflops = 2 * load_config()["ladder"]["medium"]["params_b"] * tokens
+    return {"latency_ms": lat, "energy_j": en, "gflops": gflops}
+
+
 def router_overhead(cm: dict[str, Any] | None = None) -> dict[str, float | None]:
     """Cost the router pays once per query (embedding + estimator inference)."""
     cm = cm or load()

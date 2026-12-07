@@ -27,7 +27,9 @@ def policy_params(name: str) -> policy.PolicyParams:
     cfg = load_config()["policy"]
     op = cfg.get("operating_points", {}).get(name) or {"tau_route": 0.6, "tau_accept": 0.6}
     return policy.PolicyParams(tau_route=op["tau_route"], tau_accept=op["tau_accept"],
-                               max_escalations=cfg["max_escalations"])
+                               max_escalations=cfg["max_escalations"],
+                               use_verifier=bool(op.get("use_verifier",
+                                                        cfg.get("verifier_enabled", False))))
 
 
 class Engine:
@@ -122,6 +124,32 @@ class Engine:
             executed.append(res)
             await emit("Confidence Check", {"config": c, "q": qv, "tau_accept": pp.tau_accept,
                                             "features": res["features"], "step": step})
+
+            # 5b. Verifier (borderline confidence only)
+            if not mode.startswith("fixed:") and policy.borderline(qv, pp):
+                from neuroroute.backends.ollama import encode_image
+                from neuroroute.nodes.verify import verify
+                vnode = f"verify{suffix}"
+                graph["nodes"].append({"id": vnode, "type": "verify", "config": c,
+                                       "params": {"model": "medium"}})
+                graph["edges"].append([last_node, vnode, "verify"])
+                await emit("Confidence Check", {"config": c, "step": step, "verifier": "start",
+                                                "node": vnode, "from": last_node})
+                v = await verify(self.client, q.text, str(res.get("answer")),
+                                 image_b64=encode_image(q.image_path) if q.image_path else None)
+                res["verifier"] = v
+                res["latency_ms"] += v["latency_ms"]
+                if res.get("energy_j") is not None and v.get("energy_j") is not None:
+                    res["energy_j"] += v["energy_j"]
+                await emit("Confidence Check", {"config": c, "step": step, "verifier": "done",
+                                                "node": vnode, "p_yes": v["p_yes"],
+                                                "ms": v["latency_ms"]})
+                if v["p_yes"] >= pp.verify_accept:
+                    res["q"] = max(qv, pp.tau_accept)
+                    await emit("Escalation/Termination", {
+                        "decision": "terminate", "config": c,
+                        "reason": f"verifier P(yes)={v['p_yes']:.2f} accepted borderline q={qv:.2f}"})
+                    break
 
             # 6. Escalation/Termination
             if policy.accept(qv, pp) or mode.startswith("fixed:"):

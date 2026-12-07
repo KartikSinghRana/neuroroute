@@ -12,7 +12,7 @@ import string
 from collections import Counter
 from fractions import Fraction
 
-ANSWER_RE = re.compile(r"(?im)^\s*[*_#>\s]*(?:final\s+)?answer\s*[*_]*\s*[:：]\s*(.+?)\s*$")
+ANSWER_RE = re.compile(r"(?im)^\s*[*_#>\s]*(?:final\s+)?ans(?:wer)?\s*[*_]*\s*[:：]\s*(.+?)\s*$")
 EXPR_RE = re.compile(r"(?im)^\s*[*_#>\s]*expr(?:ession)?\s*[*_]*\s*[:：]\s*(.+?)\s*$")
 NUM_RE = re.compile(r"-?\d+(?:\.\d+)?(?:\s*/\s*\d+(?:\.\d+)?)?")
 LETTERS = "ABCDEFGHIJ"

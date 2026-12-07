@@ -19,7 +19,7 @@ FEATURES = [
     "calc_ok", "retr_top1",
 ]
 LP_FLOOR = -15.0
-_MARK_RE = re.compile(r"(answer|expr(?:ession)?)\s*[*_]*\s*[:：]", re.IGNORECASE)
+_MARK_RE = re.compile(r"\b(ans(?:wer)?|expr(?:ession)?)\s*[*_]*\s*[:：]", re.IGNORECASE)
 LETTERS = "ABCDEFGHIJ"
 
 

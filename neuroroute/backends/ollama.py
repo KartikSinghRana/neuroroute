@@ -48,7 +48,7 @@ class ChatResult:
 
     @property
     def truncated(self) -> bool:
-        return self.done_reason == "length"
+        return self.done_reason in ("length", "repeat_limit")
 
 
 def encode_image(path: str | Path) -> str:
@@ -115,6 +115,9 @@ class OllamaClient:
             try:
                 return await self._chat_once(body, on_token, meter_energy)
             except (httpx.HTTPError, json.JSONDecodeError, RuntimeError) as e:
+                if "repeat limit" in str(e):
+                    # deterministic degenerate generation: a model failure, not an infra error
+                    return ChatResult(done_reason="repeat_limit")
                 last_err = f"{type(e).__name__}: {e}"
                 if attempt < self.retries:
                     await asyncio.sleep(2 ** attempt * 1.5)

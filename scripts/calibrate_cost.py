@@ -47,10 +47,14 @@ def provisional() -> dict:
         c = float(np.median(a[:, 3] / a[:, 1]))
         models[m] = {"latency": [0.0, b, c], "energy": None, "n": len(a)}
     retr = [r["nodes"]["retrieve"]["ms"] for r in rows if "retrieve" in r.get("nodes", {})]
+    vpath = ROOT / "runs" / "verify.jsonl"
+    vlat = [json.loads(line)["latency_ms"] for line in open(vpath, encoding="utf-8")] \
+        if vpath.exists() else []
     return {"source": "provisional (Ollama durations from concurrent sweep)",
             "energy_available": False, "models": models,
             "overhead_ms": {"embed": 15.0, "retrieve": float(np.median(retr)) if retr else 5.0,
-                            "calculator": 0.1, "estimator": 2.0},
+                            "calculator": 0.1, "estimator": 2.0,
+                            "verify": float(np.median(vlat)) if vlat else 150.0},
             "overhead_j": {}}
 
 
@@ -123,8 +127,18 @@ async def calibrated(n_per_config: int) -> dict:
         est_ms = (time.perf_counter() - t0) * 1000 / 20
     except Exception as ex:  # estimator not trained yet
         print("estimator timing skipped:", ex)
+    from neuroroute.nodes.verify import verify
+    vl, ve, vt = [], [], []
+    for qid in pool[:25]:
+        q = qs[qid]
+        with telemetry.EnergyMeter() as em:
+            v = await verify(client, q["question"], "B" if q.get("options") else "42")
+        vl.append(v["latency_ms"])
+        ve.append(em.joules or 0.0)
+        vt.append(len(q["question"]) / 4 + 30)
     overhead = {"embed": statistics.median(t), "retrieve": statistics.median(s),
-                "calculator": statistics.median(calc), "estimator": est_ms}
+                "calculator": statistics.median(calc), "estimator": est_ms,
+                "verify": statistics.median(vl)}
     sample = ROOT / "web" / "samples" / "question.wav"
     if sample.exists():
         from neuroroute.nodes import asr
@@ -137,7 +151,9 @@ async def calibrated(n_per_config: int) -> dict:
             "energy_available": energy_ok, "energy_note": "NVML board power integrated at 10 Hz "
             "during each call (includes idle board power)", "models": models,
             "overhead_ms": overhead,
-            "overhead_j": {"embed": statistics.median(ej)} if energy_ok else {},
+            "overhead_j": {"embed": statistics.median(ej), "verify": statistics.median(ve)}
+            if energy_ok else {},
+            "verify_tokens": statistics.median(vt),
             "per_config": per_config, "n_per_config": n_per_config}
 
 

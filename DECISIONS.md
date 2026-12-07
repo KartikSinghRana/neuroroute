@@ -27,3 +27,4 @@ One line per decision: what + why.
 - Prompts depend only on the detected input format (MCQ vs open), never on the dataset; MCQ = a contiguous `A.`/`B.` option run in the text.
 - Retrieval and estimator share one `nomic-embed-text` query embedding (`search_query:` prefix) per question.
 - `num_ctx` is fixed at 4096 for every call (no per-call reloads).
+- Ollama's "token repeat limit reached" abort (degenerate repetition, deterministic at T=0) is recorded as a **model failure** (`done_reason=repeat_limit`, counts as truncated/wrong), not an infrastructure error. Retrying cannot change it, and it is a real failure mode of a config.
