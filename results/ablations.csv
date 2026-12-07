@@ -1,4 +1,4 @@
 variant,accuracy_pct,latency_ms,energy_j,escalation_rate_pct,tau_route,tau_accept,criterion_met_on_val
-(1) estimator only,57.1,671.1,,0.0,0.3,,True
-(2) cascade only (FrugalGPT-style),85.7,717.9,,28.6,,0.3,True
-(3) full NeuroRoute,100.0,1057.9,,42.9,0.3,0.3,True
+(1) estimator only,82.4,2320.6,,0.0,0.95,,True
+(2) cascade only (FrugalGPT-style),76.5,8278.0,,82.4,,0.8,True
+(3) full NeuroRoute (estimator + confidence escalation),74.5,1786.9,,27.5,0.35,0.55,True

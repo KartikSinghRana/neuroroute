@@ -1,13 +1,13 @@
 policy,accuracy_pct,latency_ms,energy_j,gflops
-A_nano,57.1,519.8,,302.2
-B_small,71.4,859.8,,1566.9
-C_small_calc,0.0,1650.1,,2242.3
-D_small_rag,71.4,1396.0,,7560.0
-E_medium,85.7,1071.3,,3476.6
-F_medium_rag,85.7,1751.3,,16984.3
-G_medium_think,57.1,21621.9,,27033.4
-random (cost-matched to balanced),63.6,1057.9,,4036.5
-oracle (cheapest correct),100.0,613.9,,1463.5
-NeuroRoute eco,100.0,1057.9,,1815.3
-NeuroRoute balanced,100.0,1057.9,,1815.3
-NeuroRoute max-acc,100.0,1057.9,,1815.3
+A_nano,41.2,651.2,,349.3
+B_small,72.5,930.9,,1711.7
+C_small_calc,23.5,1333.9,,2059.9
+D_small_rag,74.5,1627.2,,7725.2
+E_medium,82.4,1425.1,,4118.1
+F_medium_rag,80.4,2088.7,,17439.2
+G_medium_think,62.7,22783.4,,28176.7
+random (cost-matched to balanced),62.0,1786.9,,5835.3
+oracle (cheapest correct),94.1,883.4,,2980.8
+NeuroRoute eco,74.5,1786.9,,3202.7
+NeuroRoute balanced,74.5,1786.9,,3202.7
+NeuroRoute max-acc,84.3,2795.5,,5682.4

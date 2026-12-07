@@ -1,8 +1,8 @@
 {
   "preliminary": true,
   "n": {
-    "val": 4,
-    "test": 7,
+    "val": 30,
+    "test": 51,
     "splits": {
       "train": 630,
       "val": 157,
@@ -18,350 +18,506 @@
   },
   "baselines": {
     "A_nano": {
-      "n": 7,
-      "accuracy": 0.5714285714285714,
-      "latency_ms": 519.7920014321518,
+      "n": 51,
+      "accuracy": 0.4117647058823529,
+      "latency_ms": 651.1987461651327,
       "energy_j": null,
-      "gflops": 302.1714285714285
+      "gflops": 349.27058823529416
     },
     "B_small": {
-      "n": 7,
-      "accuracy": 0.7142857142857143,
-      "latency_ms": 859.7570326995891,
+      "n": 51,
+      "accuracy": 0.7254901960784313,
+      "latency_ms": 930.9287344702543,
       "energy_j": null,
-      "gflops": 1566.857142857143
+      "gflops": 1711.686274509804
     },
     "C_small_calc": {
-      "n": 7,
-      "accuracy": 0.0,
-      "latency_ms": 1650.0638891476574,
+      "n": 51,
+      "accuracy": 0.23529411764705882,
+      "latency_ms": 1333.936731674743,
       "energy_j": null,
-      "gflops": 2242.285714285714
+      "gflops": 2059.921568627451
     },
     "D_small_rag": {
-      "n": 7,
-      "accuracy": 0.7142857142857143,
-      "latency_ms": 1395.9961613591179,
+      "n": 51,
+      "accuracy": 0.7450980392156863,
+      "latency_ms": 1627.1753201880827,
       "energy_j": null,
-      "gflops": 7560.0
+      "gflops": 7725.176470588235
     },
     "E_medium": {
-      "n": 7,
-      "accuracy": 0.8571428571428571,
-      "latency_ms": 1071.287285553952,
+      "n": 51,
+      "accuracy": 0.8235294117647058,
+      "latency_ms": 1425.137863198508,
       "energy_j": null,
-      "gflops": 3476.5714285714284
+      "gflops": 4118.117647058823
     },
     "F_medium_rag": {
-      "n": 7,
-      "accuracy": 0.8571428571428571,
-      "latency_ms": 1751.3451781797708,
+      "n": 51,
+      "accuracy": 0.803921568627451,
+      "latency_ms": 2088.7020911594714,
       "energy_j": null,
-      "gflops": 16984.285714285714
+      "gflops": 17439.176470588234
     },
     "G_medium_think": {
-      "n": 7,
-      "accuracy": 0.5714285714285714,
-      "latency_ms": 21621.867436267436,
+      "n": 51,
+      "accuracy": 0.6274509803921569,
+      "latency_ms": 22783.37571714915,
       "energy_j": null,
-      "gflops": 27033.428571428572
+      "gflops": 28176.70588235294
     }
   },
   "baselines_val": {
     "A_nano": {
-      "n": 4,
+      "n": 30,
       "accuracy": 0.5,
-      "latency_ms": 414.96020417422864,
+      "latency_ms": 504.6066439909297,
       "energy_j": null,
-      "gflops": 288.40000000000003
+      "gflops": 319.68000000000006
     },
     "B_small": {
-      "n": 4,
-      "accuracy": 1.0,
-      "latency_ms": 774.395437173223,
+      "n": 30,
+      "accuracy": 0.7666666666666667,
+      "latency_ms": 1164.6336194608652,
       "energy_j": null,
-      "gflops": 1552.0
+      "gflops": 1869.0666666666666
     },
     "C_small_calc": {
-      "n": 4,
-      "accuracy": 0.0,
-      "latency_ms": 992.1666600458267,
+      "n": 30,
+      "accuracy": 0.23333333333333334,
+      "latency_ms": 1054.8833507454538,
       "energy_j": null,
-      "gflops": 1842.0
+      "gflops": 1880.0
     },
     "D_small_rag": {
-      "n": 4,
-      "accuracy": 1.0,
-      "latency_ms": 1185.4991355191228,
+      "n": 30,
+      "accuracy": 0.7333333333333333,
+      "latency_ms": 1702.5934220074842,
       "energy_j": null,
-      "gflops": 6530.0
+      "gflops": 8176.266666666666
     },
     "E_medium": {
-      "n": 4,
-      "accuracy": 1.0,
-      "latency_ms": 897.5050785634119,
+      "n": 30,
+      "accuracy": 0.8333333333333334,
+      "latency_ms": 1159.4131299678913,
       "energy_j": null,
-      "gflops": 3370.5
+      "gflops": 3823.8
     },
     "F_medium_rag": {
-      "n": 4,
-      "accuracy": 1.0,
-      "latency_ms": 1817.8967574646833,
+      "n": 30,
+      "accuracy": 0.8,
+      "latency_ms": 2253.521174134039,
       "energy_j": null,
-      "gflops": 15057.0
+      "gflops": 18535.2
     },
     "G_medium_think": {
-      "n": 4,
-      "accuracy": 1.0,
-      "latency_ms": 14201.925925925923,
+      "n": 30,
+      "accuracy": 0.7333333333333333,
+      "latency_ms": 20085.156575771594,
       "energy_j": null,
-      "gflops": 18495.0
+      "gflops": 25101.6
     }
   },
   "oracle": {
-    "n": 7,
-    "accuracy": 1.0,
-    "latency_ms": 613.8740951088403,
+    "n": 51,
+    "accuracy": 0.9411764705882353,
+    "latency_ms": 883.4260475145892,
     "energy_j": null,
-    "gflops": 1463.542857142857
+    "gflops": 2980.7843137254904
   },
   "random_router": {
-    "n": 7,
+    "n": 51,
     "mixture": {
-      "A_nano": 0.2688,
-      "B_small": 0.2062,
-      "C_small_calc": 0.1114,
-      "D_small_rag": 0.1358,
-      "E_medium": 0.1749,
-      "F_medium_rag": 0.1029,
-      "G_medium_think": 0.0
+      "A_nano": 0.1739,
+      "B_small": 0.1693,
+      "C_small_calc": 0.163,
+      "D_small_rag": 0.1586,
+      "E_medium": 0.1616,
+      "F_medium_rag": 0.1519,
+      "G_medium_think": 0.0216
     },
-    "accuracy": 0.6360150582930758,
-    "latency_ms": 1057.9489847084467,
+    "accuracy": 0.6197678506612956,
+    "latency_ms": 1786.9281842653409,
     "energy_j": null,
-    "gflops": 4036.5341681129526
+    "gflops": 5835.255192833234
   },
   "operating_points": {
     "eco": {
-      "tau_route": 0.3,
-      "tau_accept": 0.3,
+      "tau_route": 0.35,
+      "tau_accept": 0.55,
+      "use_verifier": false,
       "criterion_met_on_val": true,
       "val": {
-        "accuracy": 1.0,
-        "latency_ms": 711.1754153175768,
+        "accuracy": 0.8333333333333334,
+        "latency_ms": 1824.8753033736205,
         "energy_j": null,
-        "gflops": 1205.6
+        "gflops": 3355.8266666666664
       },
       "test": {
-        "n": 7,
-        "accuracy": 1.0,
-        "latency_ms": 1057.9489847084467,
+        "n": 51,
+        "accuracy": 0.7450980392156863,
+        "latency_ms": 1786.928184265341,
         "energy_j": null,
-        "gflops": 1815.2571428571428
+        "gflops": 3202.6823529411763,
+        "verified_rate": 0.0
       }
     },
     "balanced": {
-      "tau_route": 0.3,
-      "tau_accept": 0.3,
+      "tau_route": 0.35,
+      "tau_accept": 0.55,
+      "use_verifier": false,
       "criterion_met_on_val": true,
       "val": {
-        "accuracy": 1.0,
-        "latency_ms": 711.1754153175768,
+        "accuracy": 0.8333333333333334,
+        "latency_ms": 1824.8753033736205,
         "energy_j": null,
-        "gflops": 1205.6
+        "gflops": 3355.8266666666664
       },
       "test": {
-        "n": 7,
-        "accuracy": 1.0,
-        "latency_ms": 1057.9489847084467,
+        "n": 51,
+        "accuracy": 0.7450980392156863,
+        "latency_ms": 1786.928184265341,
         "energy_j": null,
-        "gflops": 1815.2571428571428
+        "gflops": 3202.6823529411763,
+        "verified_rate": 0.0
       }
     },
     "max-acc": {
-      "tau_route": 0.3,
-      "tau_accept": 0.3,
+      "tau_route": 0.5,
+      "tau_accept": 0.8,
+      "use_verifier": false,
       "criterion_met_on_val": true,
       "val": {
-        "accuracy": 1.0,
-        "latency_ms": 711.1754153175768,
+        "accuracy": 0.9333333333333333,
+        "latency_ms": 4380.935877905545,
         "energy_j": null,
-        "gflops": 1205.6
+        "gflops": 7093.080000000001
       },
       "test": {
-        "n": 7,
-        "accuracy": 1.0,
-        "latency_ms": 1057.9489847084467,
+        "n": 51,
+        "accuracy": 0.8431372549019608,
+        "latency_ms": 2795.5009113692995,
         "energy_j": null,
-        "gflops": 1815.2571428571428
+        "gflops": 5682.35294117647,
+        "verified_rate": 0.0
       }
     }
   },
   "ablations": {
     "estimator_only": {
-      "n": 7,
-      "accuracy": 0.5714285714285714,
-      "latency_ms": 671.1296676071389,
+      "n": 51,
+      "accuracy": 0.8235294117647058,
+      "latency_ms": 2320.621322646103,
       "energy_j": null,
-      "gflops": 886.4,
-      "tau_route": 0.3,
+      "gflops": 6658.156862745098,
+      "tau_route": 0.95,
       "tau_accept": null,
       "criterion_met_on_val": true,
       "escalation_rate": 0.0
     },
     "cascade": {
-      "n": 7,
-      "accuracy": 0.8571428571428571,
-      "latency_ms": 717.9164973053051,
+      "n": 51,
+      "accuracy": 0.7647058823529411,
+      "latency_ms": 8277.958416874164,
       "energy_j": null,
-      "gflops": 667.8857142857144,
+      "gflops": 10558.603921568629,
       "tau_route": null,
-      "tau_accept": 0.3,
+      "tau_accept": 0.8,
       "criterion_met_on_val": true,
-      "escalation_rate": 0.2857142857142857
+      "escalation_rate": 0.8235294117647058
     },
-    "full": {
-      "n": 7,
-      "accuracy": 1.0,
-      "latency_ms": 1057.9489847084467,
+    "full_noverify": {
+      "n": 51,
+      "accuracy": 0.7450980392156863,
+      "latency_ms": 1786.928184265341,
       "energy_j": null,
-      "gflops": 1815.2571428571428,
-      "tau_route": 0.3,
-      "tau_accept": 0.3,
+      "gflops": 3202.6823529411763,
+      "tau_route": 0.35,
+      "tau_accept": 0.55,
       "criterion_met_on_val": true,
-      "escalation_rate": 0.42857142857142855
+      "escalation_rate": 0.27450980392156865
     }
   },
   "estimator_test": {
     "A_nano": {
-      "auc": 0.33333333333333337,
-      "brier": 0.3390651013373885
+      "auc": 0.7476190476190476,
+      "brier": 0.20476961928072282
     },
     "B_small": {
-      "auc": 0.6000000000000001,
-      "brier": 0.2856583876360919
+      "auc": 0.752895752895753,
+      "brier": 0.1675054912582393
     },
     "C_small_calc": {
-      "auc": null,
-      "brier": 0.0004000000000000001
+      "auc": 0.9786324786324786,
+      "brier": 0.052213271138369134
     },
     "D_small_rag": {
-      "auc": 0.9,
-      "brier": 0.2848613674250846
+      "auc": 0.6093117408906883,
+      "brier": 0.2883239424580703
     },
     "E_medium": {
-      "auc": 0.0,
-      "brier": 0.14284964978345385
+      "auc": 0.671957671957672,
+      "brier": 0.17211385766760456
     },
     "F_medium_rag": {
-      "auc": 0.5,
-      "brier": 0.14274794750039935
+      "auc": 0.5658536585365853,
+      "brier": 0.22781754830207496
     },
     "G_medium_think": {
-      "auc": 0.75,
-      "brier": 0.42785099997085446
+      "auc": 0.7944078947368421,
+      "brier": 0.18300857696739875
     }
   },
   "calibrators_test": {
     "A_nano": {
-      "auc": 0.8333333333333334,
-      "ece": 0.1377777545416091,
-      "brier": 0.14101737897995592
+      "auc": 0.9126984126984127,
+      "ece": 0.11853723004392501,
+      "brier": 0.11168197709628938
     },
     "B_small": {
-      "auc": 1.0,
-      "ece": 0.009170638338999433,
-      "brier": 0.00016119060469001607
+      "auc": 0.832046332046332,
+      "ece": 0.1560616451974643,
+      "brier": 0.1502219617053572
     },
     "C_small_calc": {
-      "auc": null,
-      "ece": 0.02,
-      "brier": 0.0004000000000000001
+      "auc": 0.9978632478632479,
+      "ece": 0.04894998808161788,
+      "brier": 0.02169493500488663
     },
     "D_small_rag": {
-      "auc": 0.7,
-      "ece": 0.25996610673913034,
-      "brier": 0.2653930292411411
+      "auc": 0.7591093117408907,
+      "ece": 0.1602784278366352,
+      "brier": 0.1871331844078665
     },
     "E_medium": {
-      "auc": 1.0,
-      "ece": 0.03659467359225172,
-      "brier": 0.0020830224668613256
+      "auc": 0.9285714285714286,
+      "ece": 0.06554588205382253,
+      "brier": 0.08058020902754645
     },
     "F_medium_rag": {
-      "auc": 0.3333333333333333,
-      "ece": 0.2729334200013652,
-      "brier": 0.20092970857920472
+      "auc": 0.6146341463414634,
+      "ece": 0.05994102711014593,
+      "brier": 0.13733598592799662
     },
     "G_medium_think": {
       "auc": 1.0,
-      "ece": 0.00799501645109535,
-      "brier": 0.00011020606353125462
+      "ece": 0.02873698361790085,
+      "brier": 0.016350502560217407
     }
   },
-  "headline": "PRELIMINARY (quick subset): At the balanced point NeuroRoute reaches 100.0% accuracy (fixed G_medium_think: 57.1%) using 4.9% of its latency and N/A of its energy (energy not measured).",
+  "headline": "PRELIMINARY (quick subset): At the balanced point NeuroRoute reaches 74.5% accuracy (fixed G_medium_think: 62.7%) using 7.8% of its latency and N/A of its energy (energy not measured).",
   "headline_numbers": {
-    "acc": 1.0,
-    "ref_acc": 0.5714285714285714,
-    "latency_frac": 0.04892958426587595,
+    "acc": 0.7450980392156863,
+    "ref_acc": 0.6274509803921569,
+    "latency_frac": 0.07843123014120827,
     "energy_frac": null,
     "ref": "G_medium_think"
   },
   "pareto_test": {
     "full": [
       {
-        "n": 7,
-        "accuracy": 1.0,
-        "latency_ms": 1057.9489847084467,
+        "n": 51,
+        "accuracy": 0.7450980392156863,
+        "latency_ms": 1088.7509390159294,
         "energy_j": null,
-        "gflops": 1815.2571428571428,
+        "gflops": 2223.662745098039,
         "tau_route": 0.3,
         "tau_accept": 0.3,
-        "mode": "full"
+        "mode": "full",
+        "use_verifier": false
+      },
+      {
+        "n": 51,
+        "accuracy": 0.7647058823529411,
+        "latency_ms": 1197.2612241027152,
+        "energy_j": null,
+        "gflops": 2734.564705882353,
+        "tau_route": 0.3,
+        "tau_accept": 0.55,
+        "mode": "full",
+        "use_verifier": false
+      },
+      {
+        "n": 51,
+        "accuracy": 0.803921568627451,
+        "latency_ms": 1640.994916324901,
+        "energy_j": null,
+        "gflops": 3677.0745098039215,
+        "tau_route": 0.3,
+        "tau_accept": 0.75,
+        "mode": "full",
+        "use_verifier": false
+      },
+      {
+        "n": 51,
+        "accuracy": 0.8235294117647058,
+        "latency_ms": 2467.715899782685,
+        "energy_j": null,
+        "gflops": 4702.447058823529,
+        "tau_route": 0.45,
+        "tau_accept": 0.75,
+        "mode": "full",
+        "use_verifier": false
+      },
+      {
+        "n": 51,
+        "accuracy": 0.8431372549019608,
+        "latency_ms": 2751.0636140861857,
+        "energy_j": null,
+        "gflops": 5661.9607843137255,
+        "tau_route": 0.55,
+        "tau_accept": 0.8,
+        "mode": "full",
+        "use_verifier": false
+      },
+      {
+        "n": 51,
+        "accuracy": 0.8627450980392157,
+        "latency_ms": 5425.961430346647,
+        "energy_j": null,
+        "gflops": 10726.862745098038,
+        "tau_route": 0.85,
+        "tau_accept": 0.8,
+        "mode": "full",
+        "use_verifier": false
       }
     ],
     "estimator_only": [
       {
-        "n": 7,
-        "accuracy": 0.5714285714285714,
-        "latency_ms": 671.1296676071389,
+        "n": 51,
+        "accuracy": 0.5882352941176471,
+        "latency_ms": 821.3019698522592,
         "energy_j": null,
-        "gflops": 886.4,
+        "gflops": 1423.1921568627452,
         "tau_route": 0.3,
         "tau_accept": 1.0,
-        "mode": "estimator_only"
+        "mode": "estimator_only",
+        "use_verifier": false
       },
       {
-        "n": 7,
-        "accuracy": 0.7142857142857143,
-        "latency_ms": 876.7570326995891,
+        "n": 51,
+        "accuracy": 0.6078431372549019,
+        "latency_ms": 1443.3093758894604,
         "energy_j": null,
-        "gflops": 1566.857142857143,
-        "tau_route": 0.6,
+        "gflops": 2056.01568627451,
+        "tau_route": 0.35,
         "tau_accept": 1.0,
-        "mode": "estimator_only"
+        "mode": "estimator_only",
+        "use_verifier": false
+      },
+      {
+        "n": 51,
+        "accuracy": 0.6666666666666666,
+        "latency_ms": 1809.477791052908,
+        "energy_j": null,
+        "gflops": 2482.486274509804,
+        "tau_route": 0.45,
+        "tau_accept": 1.0,
+        "mode": "estimator_only",
+        "use_verifier": false
+      },
+      {
+        "n": 51,
+        "accuracy": 0.7058823529411765,
+        "latency_ms": 1994.4968832198558,
+        "energy_j": null,
+        "gflops": 2944.7843137254904,
+        "tau_route": 0.55,
+        "tau_accept": 1.0,
+        "mode": "estimator_only",
+        "use_verifier": false
+      },
+      {
+        "n": 51,
+        "accuracy": 0.7254901960784313,
+        "latency_ms": 1996.7640996872497,
+        "energy_j": null,
+        "gflops": 3222.2431372549017,
+        "tau_route": 0.65,
+        "tau_accept": 1.0,
+        "mode": "estimator_only",
+        "use_verifier": false
+      },
+      {
+        "n": 51,
+        "accuracy": 0.803921568627451,
+        "latency_ms": 2109.0569335642094,
+        "energy_j": null,
+        "gflops": 4792.078431372549,
+        "tau_route": 0.85,
+        "tau_accept": 1.0,
+        "mode": "estimator_only",
+        "use_verifier": false
+      },
+      {
+        "n": 51,
+        "accuracy": 0.8235294117647058,
+        "latency_ms": 2130.059698826914,
+        "energy_j": null,
+        "gflops": 4663.15294117647,
+        "tau_route": 0.8,
+        "tau_accept": 1.0,
+        "mode": "estimator_only",
+        "use_verifier": false
       }
     ],
     "cascade": [
       {
-        "n": 7,
-        "accuracy": 0.8571428571428571,
-        "latency_ms": 717.9164973053051,
+        "n": 51,
+        "accuracy": 0.7254901960784313,
+        "latency_ms": 3717.646560717067,
         "energy_j": null,
-        "gflops": 667.8857142857144,
+        "gflops": 4450.133333333333,
         "tau_route": 0.5,
         "tau_accept": 0.3,
-        "mode": "cascade"
+        "mode": "cascade",
+        "use_verifier": false
+      },
+      {
+        "n": 51,
+        "accuracy": 0.7450980392156863,
+        "latency_ms": 5049.2135734455715,
+        "energy_j": null,
+        "gflops": 6072.760784313727,
+        "tau_route": 0.5,
+        "tau_accept": 0.55,
+        "mode": "cascade",
+        "use_verifier": false
+      },
+      {
+        "n": 51,
+        "accuracy": 0.7647058823529411,
+        "latency_ms": 6704.457034032713,
+        "energy_j": null,
+        "gflops": 8427.858823529412,
+        "tau_route": 0.5,
+        "tau_accept": 0.75,
+        "mode": "cascade",
+        "use_verifier": false
+      },
+      {
+        "n": 51,
+        "accuracy": 0.7843137254901961,
+        "latency_ms": 9586.135835468855,
+        "energy_j": null,
+        "gflops": 12394.250980392155,
+        "tau_route": 0.5,
+        "tau_accept": 0.85,
+        "mode": "cascade",
+        "use_verifier": false
       }
     ]
   },
   "escalation_summary": {
-    "escalation_rate": 0.42857142857142855,
-    "acc_escalated": 1.0,
-    "acc_not_escalated": 1.0,
+    "escalation_rate": 0.27450980392156865,
+    "acc_escalated": 0.6428571428571429,
+    "acc_not_escalated": 0.7837837837837838,
     "answered_by_counts": {
-      "B_small": 4,
-      "A_nano": 2,
+      "B_small": 25,
+      "A_nano": 19,
+      "F_medium_rag": 2,
+      "G_medium_think": 1,
+      "D_small_rag": 3,
       "E_medium": 1
     }
   }

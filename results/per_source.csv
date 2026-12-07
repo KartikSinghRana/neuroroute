@@ -1,2 +1,7 @@
 source,n,A_nano_acc,B_small_acc,C_small_calc_acc,D_small_rag_acc,E_medium_acc,F_medium_rag_acc,G_medium_think_acc,neuroroute_balanced_acc,neuroroute_balanced_latency_ms,G_medium_think_latency_ms
-arc_challenge,7,57.1,71.4,0.0,71.4,85.7,85.7,57.1,100.0,1040.9,21621.9
+arc_challenge,7,57.1,71.4,0.0,71.4,85.7,85.7,57.1,85.7,839.5,22010.2
+arc_easy,5,100.0,100.0,0.0,80.0,100.0,80.0,100.0,100.0,566.0,14314.5
+gsm8k,13,15.4,76.9,92.3,69.2,100.0,100.0,84.6,76.9,1100.8,22061.6
+mmlu,12,41.7,75.0,0.0,75.0,75.0,58.3,50.0,66.7,1384.8,27683.8
+scienceqa,7,71.4,100.0,0.0,85.7,100.0,85.7,85.7,100.0,754.9,13452.4
+squad,7,0.0,14.3,0.0,71.4,28.6,71.4,0.0,28.6,6478.2,31876.4

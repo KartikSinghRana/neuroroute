@@ -82,14 +82,17 @@ policy:
   verifier_enabled: false
   operating_points:
     eco:
-      tau_route: 0.3
-      tau_accept: 0.3
+      tau_route: 0.35
+      tau_accept: 0.55
+      use_verifier: false
     balanced:
-      tau_route: 0.3
-      tau_accept: 0.3
+      tau_route: 0.35
+      tau_accept: 0.55
+      use_verifier: false
     max-acc:
-      tau_route: 0.3
-      tau_accept: 0.3
+      tau_route: 0.5
+      tau_accept: 0.8
+      use_verifier: false
 dataset:
   seed: 7
   quick_n: 200
