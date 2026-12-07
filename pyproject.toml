@@ -1,0 +1,37 @@
+[project]
+name = "neuroroute"
+version = "0.1.0"
+description = "NeuroRoute: self-optimizing adaptive inference architecture (local GPU model/tool ladder with learned routing)"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "lightgbm>=4.3",
+    "datasets>=2.20",
+    "pillow>=10.0",
+    "nvidia-ml-py>=12.535",
+    "fastapi>=0.111",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+    "matplotlib>=3.8",
+    "faster-whisper>=1.0",
+    "pyttsx3>=2.90",
+    "pypdf>=4.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "playwright>=1.45"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["neuroroute", "server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

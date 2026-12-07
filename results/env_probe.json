@@ -1,0 +1,206 @@
+{
+  "models": {
+    "nano": {
+      "tag": "qwen3.5:0.8b",
+      "chat_ok": true,
+      "chat_error": null,
+      "nothink_content": "17 + 25 = 42\nANSWER: 42",
+      "nothink_thinking_len": 0,
+      "logprobs_n": 17,
+      "eval_count": 18,
+      "top_logprobs_n": 5,
+      "logprob_sample": [
+        [
+          "ANS",
+          -0.008
+        ],
+        [
+          "WER",
+          -0.0
+        ],
+        [
+          ":",
+          -0.0
+        ],
+        [
+          " ",
+          -0.001
+        ],
+        [
+          "4",
+          -0.0
+        ],
+        [
+          "2",
+          -0.0
+        ]
+      ],
+      "load_ms": 7.5915,
+      "energy_j": 77.97378064373311,
+      "think_error": null,
+      "think_thinking_len": 6865,
+      "think_content": "",
+      "think_separable": false,
+      "think_logprobs_n": 2048,
+      "think_eval_count": 2048,
+      "think_logprobs_cover": "content+thinking",
+      "image_error": null,
+      "image_answer": "red",
+      "image_ok": true
+    },
+    "small": {
+      "tag": "qwen3.5:4b",
+      "chat_ok": true,
+      "chat_error": null,
+      "nothink_content": "To find the sum of 17 and 25, we can add the numbers together:\n\n$$17 + 25 = 42$$\n\nANSWER: 42",
+      "nothink_thinking_len": 0,
+      "logprobs_n": 40,
+      "eval_count": 41,
+      "top_logprobs_n": 5,
+      "logprob_sample": [
+        [
+          "ANS",
+          -0.014
+        ],
+        [
+          "WER",
+          -0.0
+        ],
+        [
+          ":",
+          -0.0
+        ],
+        [
+          " ",
+          -0.0
+        ],
+        [
+          "4",
+          -0.0
+        ],
+        [
+          "2",
+          -0.0
+        ]
+      ],
+      "load_ms": 7.9514,
+      "energy_j": 111.27934193691362,
+      "think_error": null,
+      "think_thinking_len": 844,
+      "think_content": "17 + 25 = 42\n\nANSWER: 42",
+      "think_separable": true,
+      "think_logprobs_n": 326,
+      "think_eval_count": 327,
+      "think_logprobs_cover": "content+thinking",
+      "image_error": null,
+      "image_answer": "red",
+      "image_ok": true
+    },
+    "medium": {
+      "tag": "qwen3.5:9b",
+      "chat_ok": true,
+      "chat_error": null,
+      "nothink_content": "add the numbers together:\n\n1.  Add the ones digits: $7 + 5 = 12$. Write down 2 and carry over the 1.\n2.  Add the tens digits along with the carried 1: $1 + 2 + 1 = 4$.\n\nSo, $17 + 25 = 42$.\n\nANSWER: 42",
+      "nothink_thinking_len": 0,
+      "logprobs_n": 99,
+      "eval_count": 100,
+      "top_logprobs_n": 5,
+      "logprob_sample": [
+        [
+          "ANS",
+          -0.002
+        ],
+        [
+          "WER",
+          -0.0
+        ],
+        [
+          ":",
+          -0.0
+        ],
+        [
+          " ",
+          -0.0
+        ],
+        [
+          "4",
+          -0.0
+        ],
+        [
+          "2",
+          -0.0
+        ]
+      ],
+      "load_ms": 3.7312,
+      "energy_j": 279.1416834527549,
+      "think_error": null,
+      "think_thinking_len": 985,
+      "think_content": "To calculate the sum of 17 and 25:\n\n$$17 + 25 = 42$$\n\nANSWER: 42",
+      "think_separable": true,
+      "think_logprobs_n": 369,
+      "think_eval_count": 370,
+      "think_logprobs_cover": "content+thinking",
+      "image_error": null,
+      "image_answer": "Red",
+      "image_ok": true
+    }
+  },
+  "embedder": {
+    "ok": true,
+    "dim": 768
+  },
+  "ollama_ps": [
+    {
+      "name": "nomic-embed-text:latest",
+      "size_mb": 321,
+      "vram_mb": 321,
+      "gpu_pct": 100.0,
+      "context_length": 2048
+    },
+    {
+      "name": "qwen3.5:9b",
+      "size_mb": 5752,
+      "vram_mb": 5752,
+      "gpu_pct": 100.0,
+      "context_length": 4096
+    },
+    {
+      "name": "qwen3.5:4b",
+      "size_mb": 3406,
+      "vram_mb": 3406,
+      "gpu_pct": 100.0,
+      "context_length": 4096
+    },
+    {
+      "name": "qwen3.5:0.8b",
+      "size_mb": 659,
+      "vram_mb": 659,
+      "gpu_pct": 100.0,
+      "context_length": 4096
+    }
+  ],
+  "all_resident_100pct_gpu": true,
+  "gpu": {
+    "available": true,
+    "name": "NVIDIA GeForce RTX 5080",
+    "vram_used_mb": 15488,
+    "vram_total_mb": 16303,
+    "util_pct": 15,
+    "power_w": 183.637,
+    "temp_c": 48
+  },
+  "nvml_power_ok": true,
+  "ollama_env": {
+    "OLLAMA_HOST": "127.0.0.1:11434",
+    "OLLAMA_MODELS": "D:/ollama_models",
+    "OLLAMA_KEEP_ALIVE": "-1",
+    "OLLAMA_MAX_LOADED_MODELS": "4",
+    "OLLAMA_FLASH_ATTENTION": "1",
+    "OLLAMA_KV_CACHE_TYPE": "q8_0",
+    "OLLAMA_NUM_PARALLEL": "4"
+  },
+  "think_required_for": [
+    "medium"
+  ],
+  "main_ladder_ok": true
+}

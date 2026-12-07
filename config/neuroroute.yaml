@@ -1,0 +1,35 @@
+ollama_host: http://127.0.0.1:11434
+ollama_exe_candidates:
+  - D:/Ollama/ollama.exe
+  - ~/AppData/Local/Programs/Ollama/ollama.exe
+ollama_env:
+  OLLAMA_HOST: "127.0.0.1:11434"
+  OLLAMA_MODELS: "D:/ollama_models"
+  OLLAMA_KEEP_ALIVE: "-1"
+  OLLAMA_MAX_LOADED_MODELS: "4"
+  OLLAMA_FLASH_ATTENTION: "1"
+  OLLAMA_KV_CACHE_TYPE: q8_0
+  OLLAMA_NUM_PARALLEL: "4"
+ladder:
+  nano:   {tag: "qwen3.5:0.8b", params_b: 0.8}
+  small:  {tag: "qwen3.5:4b",   params_b: 4.0}
+  medium: {tag: "qwen3.5:9b",   params_b: 9.0}
+embedder: nomic-embed-text
+asr: {model: small, device: cpu, compute_type: int8}
+configs:
+  A_nano:         {graph: [llm], model: nano}
+  B_small:        {graph: [llm], model: small}
+  C_small_calc:   {graph: [llm, calculator], model: small, prompt: expr}
+  D_small_rag:    {graph: [retrieve, llm], model: small, k: 4}
+  E_medium:       {graph: [llm], model: medium}
+  F_medium_rag:   {graph: [retrieve, llm], model: medium, k: 4}
+  G_medium_think: {graph: [llm], model: medium, think: true}
+gen:
+  default: {temperature: 0.0, seed: 7, num_predict: 512,  num_ctx: 4096, logprobs: true, top_logprobs: 5}
+  think:   {temperature: 0.6, top_p: 0.95, seed: 7, num_predict: 2048, num_ctx: 4096, logprobs: true, top_logprobs: 5}
+policy:
+  max_escalations: 2
+  verifier_enabled: false
+  operating_points: {}
+dataset: {seed: 7, quick_n: 200, splits: {train: 0.60, val: 0.15, test: 0.25}}
+server: {host: 127.0.0.1, port: 8000}
