@@ -163,10 +163,11 @@ class Engine:
                                                       "reason": "escalation budget exhausted"})
                 break
             sub = planner.extend_graph(graph, nxt, q.modalities, len(tried), last_node)
+            link = [last_node, sub["nodes"][0]["id"]]
             last_node = sub["nodes"][-1]["id"]
             await emit("Escalation/Termination", {"decision": "escalate", "from": c, "to": nxt,
                                                   "reason": f"q={qv:.2f} < tau_accept={pp.tau_accept:.2f}",
-                                                  "subgraph": sub})
+                                                  "subgraph": sub, "link": link})
             c = nxt
 
         i = policy.final_index([r["q"] for r in executed])

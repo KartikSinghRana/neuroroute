@@ -242,7 +242,7 @@ function handleEvent(ev) {
     case "Escalation/Termination":
       if (d.decision === "escalate") {
         stepState("Escalation/Termination", "esc", `escalate ${d.from} → ${d.to}`);
-        addGraph(d.subgraph, run.conf.length);
+        addGraph({ nodes: d.subgraph.nodes, edges: [...d.subgraph.edges, [...d.link, "escalate"]] }, run.conf.length);
         stepState("Execution", "active", `running ${d.to}`);
       } else stepState("Escalation/Termination", "done", `terminate · ${d.reason}`);
       break;

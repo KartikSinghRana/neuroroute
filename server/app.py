@@ -47,6 +47,8 @@ async def _warmup(engine: Engine) -> None:
             await engine.client.chat(m["tag"], [{"role": "user", "content": "hi"}],
                                      options={"num_predict": 1, "num_ctx": 4096},
                                      logprobs=False, meter_energy=False)
+        from neuroroute.nodes import asr
+        await asyncio.to_thread(asr._model)  # load Whisper on CPU
     except Exception as e:  # warm-up is best effort; requests still work without it
         print(f"warm-up failed: {e}", flush=True)
 

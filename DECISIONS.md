@@ -28,3 +28,9 @@ One line per decision: what + why.
 - Retrieval and estimator share one `nomic-embed-text` query embedding (`search_query:` prefix) per question.
 - `num_ctx` is fixed at 4096 for every call (no per-call reloads).
 - Ollama's "token repeat limit reached" abort (degenerate repetition, deterministic at T=0) is recorded as a **model failure** (`done_reason=repeat_limit`, counts as truncated/wrong), not an infrastructure error. Retrying cannot change it, and it is a real failure mode of a config.
+
+## Phase 3 — server + UI
+- ASR decodes audio with PyAV's current API (16 kHz mono float32) and passes the array to faster-whisper; faster-whisper 1.2.1's own decoder passes `metadata_errors`, which PyAV 19 removed. Whisper is preloaded at server start (warm ≈ 2.6 s per 12 s clip on CPU int8).
+- The server serialises routed queries with one asyncio lock (single GPU), so per-query costs shown in the UI are not inflated by other requests.
+- The "vs fixed G_medium_think" figure on the cost card is a cost-model estimate (this prompt size × G's mean train output length) and is labelled as such. Compare mode runs the fixed pipeline for real for a measured side-by-side.
+- Demo samples are generated offline: `web/samples/shapes.png` (PIL) and `question.wav` (pyttsx3 / Windows SAPI).
