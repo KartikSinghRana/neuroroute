@@ -24,12 +24,12 @@ pipeline on accuracy per unit of cost.
 
 ```mermaid
 flowchart LR
-    I[Input<br/>text · image · audio→ASR] --> CE[Complexity Estimator<br/>embedding + features → p&#91;c&#93; for 7 configs]
-    CE --> GG[Model/Tool Graph Generation<br/>cheapest config with p ≥ τ_route → DAG]
-    GG --> EX[Execution<br/>retrieve · LLM 0.8B/4B/9B · think · calculator]
-    EX --> CC[Confidence Check<br/>logprob features → calibrated q<br/>borderline → verifier]
-    CC -->|q ≥ τ_accept| T[Termination<br/>answer + cost]
-    CC -->|q < τ_accept| ES[Escalation<br/>next cheapest config with p ≥ τ_route,<br/>else 9B think · max 2]
+    I["Input<br/>text · image · audio→ASR"] --> CE["Complexity Estimator<br/>embedding + features → p[c] for 7 configs"]
+    CE --> GG["Model/Tool Graph Generation<br/>cheapest config with p ≥ τ_route → DAG"]
+    GG --> EX["Execution<br/>retrieve · LLM 0.8B/4B/9B · think · calculator"]
+    EX --> CC["Confidence Check<br/>logprob features → calibrated q<br/>borderline → verifier"]
+    CC -->|"q ≥ τ_accept"| T["Termination<br/>answer + cost"]
+    CC -->|"q < τ_accept"| ES["Escalation<br/>next cheapest config with p ≥ τ_route,<br/>else 9B think · max 2"]
     ES --> EX
 ```
 
